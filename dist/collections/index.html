@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the Mecmûa visual archive, resource library and Atelier catalogue.">
+  <title>Mecmûa — Collections</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./catalogue.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#catalogue">Skip to catalogue</a>
+  <header class="masthead">
+    <a class="wordmark" href="../">mecmûa<span>.world</span></a>
+    <nav aria-label="Collections">
+      <a href="?view=archive#catalogue" data-view="archive">Archive</a>
+      <a href="?view=directory#catalogue" data-view="directory">Directory</a>
+      <a href="?view=library#catalogue" data-view="library">Library</a>
+      <a href="?view=shop#catalogue" data-view="shop">Shop</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <p class="eyebrow">Creative &amp; intellectual fulfillment</p>
+        <h1 id="hero-heading">A world to<br><em>get lost in.</em></h1>
+        <p>Explore the Mecmûa image archive, find resources for your own practice, and discover prints and publications from the Atelier.</p>
+        <a class="hero-link" href="#catalogue">Explore the collections <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure><img src="../assets/imagery/woman-lantern-golden-willow.jpg" alt="A figure holding a lantern beneath a golden willow" fetchpriority="high"><figcaption>Lantern &amp; Willow <span>·</span> Mistik Müze</figcaption></figure>
+    </section>
+    <section id="catalogue" class="catalogue" aria-labelledby="collection-title">
+      <div class="collection-heading"><h2 id="collection-title">Explore the collections</h2><p id="count" role="status"></p></div>
+      <nav class="views" aria-label="Filter by collection">
+        <a href="?view=all#catalogue" data-view="all">All collections</a>
+        <a href="?view=archive#catalogue" data-view="archive">Archive</a>
+        <a href="?view=directory#catalogue" data-view="directory">Directory</a>
+        <a href="?view=library#catalogue" data-view="library">Library</a>
+        <a href="?view=shop#catalogue" data-view="shop">Shop</a>
+      </nav>
+      <div class="filters">
+        <label>Search<input id="search" type="search" placeholder="Search titles, themes, and creators"></label>
+        <label>Category<select id="category"><option value="">All categories</option></select></label>
+        <label>Sort by<select id="sort"><option value="curated">Curated order</option><option value="title">Title A–Z</option></select></label>
+        <button id="reset" type="button">Clear filters</button>
+      </div>
+      <noscript>Enable JavaScript to search and filter, or visit <a href="../">Mecmûa</a> to browse the original collections.</noscript>
+      <p id="shop-info" hidden>Prices are listed in GBP. Explore each item in the Atelier catalogue.</p>
+      <div id="grid" class="grid"></div>
+      <p id="empty" hidden>No entries match your search. Try a different term or clear the filters.</p>
+      <button id="more" type="button" hidden>Show more</button>
+    </section>
+  </main>
+  <footer><a class="wordmark" href="../">mecmûa<span>.world</span></a><a href="#catalogue">Back to catalogue ↑</a></footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <form method="dialog"><button aria-label="Close details">×</button></form>
+    <img id="detail-image" alt="">
+    <div class="detail-copy"><p class="eyebrow" id="detail-kind"></p><h2 id="detail-title"></h2><p id="detail-meta"></p><p id="detail-description"></p><a class="hero-link" id="detail-link"></a></div>
+  </dialog>
+  <template id="card">
+    <article>
+      <div class="art"></div>
+      <div class="card-copy"><p class="eyebrow card-kind"></p><h3><button type="button"></button></h3><p class="card-meta"></p></div>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </article>
+  </template>
+</body>
+</html>
