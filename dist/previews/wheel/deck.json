@@ -2,12 +2,16 @@
   {
     "number": 0,
     "title": "The Beginning",
-    "src": "00-the-beginning.png"
+    "src": "00-the-beginning.png",
+    "scroll": "00-message-scroll.png",
+    "message": "There are no rules to this thing we call life. You can always start again. This time, intend to do it joyfully."
   },
   {
     "number": 1,
     "title": "Magic",
-    "src": "01-magic.png"
+    "src": "01-magic.png",
+    "scroll": "01-message-scroll.png",
+    "message": "You have no idea of the creative power you hold within you. God, the universe, stars and the sun—all are in you. As within, so without."
   },
   {
     "number": 2,
