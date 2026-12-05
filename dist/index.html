@@ -34,8 +34,10 @@
   </main>
   <dialog id="tarot-card" aria-label="Your tarot card">
     <form method="dialog"><button aria-label="Close card" autofocus>Close ×</button></form>
+    <p class="card-error" role="status" hidden></p>
     <button class="card-turn" type="button" aria-label="Flip card to read its message" aria-pressed="false">
       <span class="card-faces">
+        <span class="card-loading" aria-hidden="true">Loading artwork…</span>
         <img class="card-front" alt="">
         <span class="card-back has-scroll" aria-hidden="true"><img alt=""></span>
       </span>

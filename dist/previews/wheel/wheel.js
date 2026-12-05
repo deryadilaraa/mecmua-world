@@ -8,6 +8,7 @@ const mute = document.querySelector('#mute');
 const state = document.querySelector('#state');
 const instrument = document.querySelector('#instrument');
 const world = document.querySelector('#world');
+const wheelArtwork = world.querySelector('img');
 const clicker = document.querySelector('#clicker');
 const result = document.querySelector('#guidance-result');
 const resultTitle = document.querySelector('#result-title');
@@ -17,6 +18,8 @@ const flip = dialog.querySelector('.card-turn');
 const front = dialog.querySelector('.card-front');
 const back = dialog.querySelector('.card-back');
 const scroll = back.querySelector('img');
+const cardLoading = dialog.querySelector('.card-loading');
+const cardError = dialog.querySelector('.card-error');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const step = 15;
 const clicks = [.05, .13, .21, .299, .394, .474, .564, .644, .723, .813, .903, .988, 1.073, 1.157, 1.232, 1.322, 1.447, 1.596, 1.766, 1.931, 2.125, 2.33];
@@ -61,14 +64,16 @@ async function prepareAudio() {
 }
 
 function tick() {
-  clicker.classList.remove('hit');
-  void clicker.offsetWidth;
-  clicker.classList.add('hit');
+  clicker.getAnimations().forEach(animation => animation.cancel());
+  clicker.animate(
+    [{ transform: 'rotate(-15deg)' }, { transform: 'rotate(5deg)', offset: .7 }, { transform: 'rotate(0)' }],
+    { duration: 90, easing: 'ease-out' }
+  );
 }
 
 function rotate(value) {
   angle = value;
-  world.style.transform = `rotate(${angle}deg)`;
+  wheelArtwork.style.transform = `rotate(${angle}deg)`;
 }
 
 function setFlip(flipped) {
@@ -79,24 +84,54 @@ function setFlip(flipped) {
   back.setAttribute('aria-hidden', String(!flipped));
 }
 
+function loadCardArtwork(image, file) {
+  if (!file) {
+    image.removeAttribute('src');
+    return Promise.resolve(false);
+  }
+  image.src = asset(file);
+  return image.decode().then(() => true, () => false);
+}
+
 function selectCard(card) {
   currentCard = card;
   const title = `${card.number} · ${card.title}`;
   resultTitle.textContent = title;
   dialog.setAttribute('aria-label', title);
-  front.src = asset(card.src);
   front.alt = title;
-  flip.disabled = !card.scroll;
+  front.hidden = true;
+  cardLoading.hidden = false;
+  cardError.hidden = true;
+  flip.disabled = true;
   dialog.classList.toggle('scroll-card', Boolean(card.scroll));
   scroll.alt = card.message || (card.scroll ? `Message for ${card.title}` : '');
-  if (card.scroll) scroll.src = asset(card.scroll);
-  else scroll.removeAttribute('src');
   setFlip(false);
-  result.hidden = false;
+
+  const artwork = loadCardArtwork(front, card.src);
+  const message = loadCardArtwork(scroll, card.scroll);
+  artwork.then(ready => {
+    if (currentCard !== card) return;
+    cardLoading.hidden = true;
+    front.hidden = !ready;
+    if (!ready) {
+      cardError.textContent = `Artwork for ${card.title} could not load. Close and reopen the card to retry.`;
+      cardError.hidden = false;
+    }
+  });
+  Promise.all([artwork, message]).then(([artReady, messageReady]) => {
+    if (currentCard !== card) return;
+    flip.disabled = !artReady || !messageReady;
+    if (artReady && card.scroll && !messageReady) {
+      cardError.textContent = 'The scroll could not load. Close and reopen the card to retry.';
+      cardError.hidden = false;
+    }
+  });
 }
 
 function openCard() {
-  if (currentCard && !dialog.open) dialog.showModal();
+  if (!currentCard || dialog.open) return;
+  if (!cardError.hidden) selectCard(currentCard);
+  dialog.showModal();
 }
 
 function drawCard() {
@@ -119,7 +154,7 @@ function finish(target) {
   rotate(target % 360);
   setRunning(false);
   state.textContent = 'Card drawn';
-  selectCard(drawCard());
+  result.hidden = false;
   viewCard.focus({ preventScroll: true });
   openCard();
 }
@@ -128,6 +163,7 @@ function launch(direction = 1) {
   if (!deck.length || running || drag || dialog.open) return;
   setRunning(true);
   result.hidden = true;
+  selectCard(drawCard());
   const start = angle;
   const target = start + direction * step * (timeline.length + .5);
   if (reducedMotion.matches) {
@@ -156,7 +192,8 @@ function launch(direction = 1) {
     while (clickCount < timeline.length && elapsed >= timeline[clickCount]) clickCount++;
     if (clickCount !== previous) tick();
     const phase = (elapsed - marks[clickCount]) / (marks[clickCount + 1] - marks[clickCount]);
-    const turns = clickCount + phase * (clickCount === timeline.length ? .5 : 1);
+    const progress = clickCount === timeline.length ? phase * (2 - phase) : phase;
+    const turns = clickCount + progress * (clickCount === timeline.length ? .5 : 1);
     rotate(start + direction * step * turns);
     frame = requestAnimationFrame(advance);
   }
@@ -222,6 +259,7 @@ async function loadDeck() {
     const card = deck.find(entry => String(entry.number) === requested);
     if (card) {
       selectCard(card);
+      result.hidden = false;
       viewCard.focus({ preventScroll: true });
       openCard();
     }
