@@ -10,8 +10,8 @@
     "number": 1,
     "title": "Magic",
     "src": "01-magic.png",
-    "scroll": "01-message-scroll.png",
-    "message": "You have no idea of the creative power you hold within you. God, the universe, stars and the sun - all are in you. As within, so without."
+    "scroll": "01-new-scroll.png",
+    "message": "Your wish is your command."
   },
   {
     "number": 2,
@@ -44,7 +44,9 @@
   {
     "number": 6,
     "title": "Choose Love",
-    "src": "06-choose-love.png"
+    "src": "06-choose-love.png",
+    "scroll": "06-new-scroll.png",
+    "message": "When in doubt, choose love. God is love. You are love. Love is the only real choice."
   },
   {
     "number": 7,
@@ -70,7 +72,9 @@
   {
     "number": 10,
     "title": "The Turning",
-    "src": "10-the-turning.png"
+    "src": "10-the-turning.png",
+    "scroll": "10-new-scroll.webp",
+    "message": "The endless cycle turns another turn. Every living thing is in constant motion. It must be. Sometimes all you need for a change of luck, is to keep moving, and to spin the wheel again."
   },
   {
     "number": 11,
@@ -82,7 +86,9 @@
   {
     "number": 12,
     "title": "Surrender & See",
-    "src": "12-surrender-and-see.png"
+    "src": "12-surrender-and-see.png",
+    "scroll": "12-new-scroll.png",
+    "message": "The view from the bottom is just a bird’s-eye view of a map in another realm."
   },
   {
     "number": 13,
@@ -94,12 +100,16 @@
   {
     "number": 14,
     "title": "Gentle Art of Life",
-    "src": "14-gentle-art-of-life.png"
+    "src": "14-gentle-art-of-life.png",
+    "scroll": "14-new-scroll.png",
+    "message": "When you master balance, you will live like the Gods."
   },
   {
     "number": 15,
     "title": "Earthly Pleasures",
-    "src": "15-earthly-pleasures.png"
+    "src": "15-earthly-pleasures.png",
+    "scroll": "15-new-scroll.png",
+    "message": "Everything in moderation is key. Any desire, pain or pleasure is a part of the play of life, as long as you remember the rules of the game."
   },
   {
     "number": 16,
@@ -110,13 +120,17 @@
   },
   {
     "number": 17,
-    "title": "Your Wish Is Your Command",
-    "src": "17-your-wish-is-your-command.png"
+    "title": "The Stars",
+    "src": "17-the-stars.png",
+    "scroll": "17-new-scroll.png",
+    "message": "You got this."
   },
   {
     "number": 18,
     "title": "Guardian of the Night",
-    "src": "18-guardian-of-the-night.png"
+    "src": "18-guardian-of-the-night.png",
+    "scroll": "18-new-scroll.png",
+    "message": "The night is when the city rests. And when it is quiet, the guardians of the night show us things we could never have seen in the daylight."
   },
   {
     "number": 19,
@@ -128,13 +142,15 @@
   {
     "number": 20,
     "title": "The Eye at the Gate",
-    "src": "20-the-eye-at-the-gate.png"
+    "src": "20-the-eye-at-the-gate.png",
+    "scroll": "20-new-scroll.png",
+    "message": "The only judgement you will face is the judgement you have placed."
   },
   {
     "number": 21,
     "title": "Seven Earths",
     "src": "21-seven-earths.png",
-    "scroll": "21-message-scroll.png",
-    "message": "The endless cycle turns another turn. Every living thing is in constant motion. It must be. Sometimes all you need for a change of luck, is to keep moving, and to spin the wheel again."
+    "scroll": "21-new-scroll.png",
+    "message": "Like the layers of the earth, the wonders of the world, and the mysteries within you—there is always more to discover."
   }
 ]
