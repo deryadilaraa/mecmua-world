@@ -16,7 +16,7 @@
   {
     "number": 2,
     "title": "The Sacred",
-    "src": "02-the-sacred.png",
+    "src": "02-original-front.png",
     "scroll": "02-message-scroll.png",
     "message": "You already know what to do."
   },
@@ -30,7 +30,7 @@
   {
     "number": 4,
     "title": "The Foundation",
-    "src": "04-the-foundation.png",
+    "src": "04-original-front.png",
     "scroll": "04-message-scroll.png",
     "message": "It does not matter what you do, have or want. That can change with the winds. Your inner anchor is the first step of the way to knowing, doing, having."
   },
@@ -128,14 +128,14 @@
   {
     "number": 18,
     "title": "Guardian of the Night",
-    "src": "18-guardian-of-the-night.png",
+    "src": "18-original-front.png",
     "scroll": "18-new-scroll.png",
     "message": "The night is when the city rests. And when it is quiet, the guardians of the night show us things we could never have seen in the daylight."
   },
   {
     "number": 19,
     "title": "Let There Be Light",
-    "src": "19-let-there-be-light.png",
+    "src": "19-original-front.png",
     "scroll": "19-message-scroll.png",
     "message": "You have no idea of the creative power you hold within you. God, the universe, stars and the sun - all are in you. As within, so without."
   },
