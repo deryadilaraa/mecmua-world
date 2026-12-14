@@ -70,7 +70,7 @@ main { display:flex; flex-direction:column; padding-block:12px }
 #retry[hidden]{display:none}
 @media(max-height:550px){#tarot-card .card-turn{width:36dvh;height:54dvh}}
 
-body{background:radial-gradient(ellipse at 50% 46%,#184995 0%,#0a3079 44%,#051a50 100%) fixed;color:#f9eed4}
+body{background:radial-gradient(ellipse 105% 93% at 100% 43%,#151e41,#101737 53%,#0a0f27 100%) fixed;color:#f9eed4}
 header{height:86px}
 header a{display:block;line-height:0}
 header img{display:block;width:215px;filter:brightness(1.65) saturate(.86)}
@@ -81,7 +81,8 @@ main{display:block;padding-top:18px}
 .controls{margin:18px 0 0}
 .instrument{width:min(100%,max(330px,100svh - 300px));margin:auto}
 #collection{display:block;scroll-margin-top:26px}
-#reading,#tarot-card::backdrop,#reading::backdrop{background:#061d50ed}
+#reading{background:#121a39}
+#tarot-card::backdrop,#reading::backdrop{background:radial-gradient(ellipse 105% 93% at 100% 43%,#151e41,#101737 53%,#0a0f27 100%)}
 #tarot-card{display:none}
 #tarot-card[open]{display:flex;flex-direction:column;align-items:center;gap:12px}
 #tarot-card .card-turn{flex:none;width:min(44svh,460px,78vw);height:min(66svh,690px,117vw)}
@@ -103,7 +104,7 @@ main{display:block;padding-top:18px}
 #tarot-card.scroll-card .card-back img[src*="00-scroll"]{clip-path:inset(7% 10% round 2%)}
 .guidance{max-width:690px}
 .controls{margin-bottom:14px}
-#tarot-card::backdrop{background:#061d50}
+
 header img{filter:brightness(1.5) drop-shadow(0 0 .5px #ffc968)}
 @media(max-width:600px){.guidance{max-width:375px}}
 #tarot-card .card-back.has-scroll:not(:has(img.ready))::before,#tarot-card .card-back.has-scroll:not(:has(img.ready))::after{display:none}
