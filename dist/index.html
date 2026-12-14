@@ -1,476 +1,102 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>mecmûa — Mistik Müze</title>
-<link rel="stylesheet" href="/styles.css" />
-<link rel="stylesheet" href="/shared/midnight.css" />
-<style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; }
-  body {
-    background: var(--parchment-50); color: var(--text-primary); font-family: var(--font-text);
-    background-image: var(--grain); background-repeat: repeat;
-  }
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/previews/wheel/"><title>Mecmûa · The Wheel</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 50% 38%,#1c2857,#0b102b 62%,#060919);color:#eee5d2;font-family:Georgia,serif}header{height:72px;display:flex;justify-content:center;align-items:center;border-bottom:1px solid #caa65c33;letter-spacing:.3em;color:#d6b776}header a{color:inherit;text-decoration:none}main{max-width:920px;margin:auto;padding:24px 20px 36px;text-align:center}.eyebrow{font:10px monospace;letter-spacing:.24em;color:#ada58e;text-transform:uppercase;margin:0 0 14px}.instrument{position:relative;max-width:700px;width:min(78vh,100%);margin:auto;user-select:none;touch-action:none;filter:drop-shadow(0 24px 25px #0009)}.layer{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}.world,.hub{position:absolute;inset:0}.world{clip-path:circle(36.65% at 49.8% 47.85%);transform-origin:49.8% 47.85%;will-change:transform;cursor:grab;pointer-events:auto}.world:active{cursor:grabbing}.world img,.hub img{width:100%;display:block}.hub{clip-path:circle(11.8% at 49.8% 47.85%);pointer-events:none}.centre-button{position:absolute;left:38%;top:36%;width:23.6%;height:23.6%;border:0;border-radius:50%;background:transparent;cursor:pointer;z-index:5}.centre-button:focus-visible{outline:2px solid #fff;outline-offset:6px}.clicker{position:absolute;top:8.3%;left:calc(49.8% - 13px);width:26px;height:59px;z-index:6;transform-origin:50% 10px;pointer-events:none;filter:drop-shadow(2px 4px 3px #000a)}.clicker::before{content:'';position:absolute;left:3px;top:0;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff2b2,#c59432 48%,#62431b 80%);border:1px solid #e9c973}.clicker::after{content:'';position:absolute;left:6px;top:14px;width:14px;height:44px;clip-path:polygon(0 0,100% 0,56% 100%,40% 100%);background:linear-gradient(90deg,#684615,#f6d880 45%,#ab772a 80%);border-radius:2px}.clicker.hit{animation:flick .09s ease-out}@keyframes flick{0%{transform:rotate(-15deg)}70%{transform:rotate(5deg)}100%{transform:rotate(0)}}.controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:6px 0 12px}button{font:11px monospace;text-transform:uppercase;letter-spacing:.16em;color:#e9d5a2;background:#171e3d;border:1px solid #b9954d77;border-radius:30px;padding:13px 24px;cursor:pointer}button:hover{border-color:#e9d5a2}button:focus-visible{outline:2px solid #fff;outline-offset:4px}button:disabled{opacity:.5;cursor:wait}.hint{font:12px/1.6 monospace;color:#aaa9b7;margin:0}#state{min-height:20px;font:11px monospace;letter-spacing:.12em;color:#d8bd85}.note{font:10px/1.6 monospace;color:#7e8196;margin-top:24px}@media(max-width:600px){main{padding:28px 8px}.instrument{width:100%}.clicker{width:20px;height:42px;left:calc(49.8% - 10px)}.clicker::after{height:29px;top:12px;left:5px;width:11px}.clicker::before{width:17px;height:17px}.controls{margin-top:10px}header{height:58px}}
 
-  /* ===== header ===== */
-  header { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(8px);
-    background: linear-gradient(180deg, rgba(244,238,222,0.94), rgba(244,238,222,0.72)); border-bottom: var(--hairline); }
-  .bar { max-width: 1400px; margin: 0 auto; padding: 18px 30px; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
-  .wm { font-family: var(--font-display); text-transform: lowercase; letter-spacing: 0.04em; font-size: 30px; line-height: 1;
-    background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; text-decoration: none; }
-  .nav { display: flex; gap: 4px; flex-wrap: wrap; }
-  .nav a { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.18em; font-size: 10px; color: var(--ink-700);
-    padding: 8px 13px; border-radius: 999px; transition: all var(--dur-fast) var(--ease-quiet); white-space: nowrap; text-decoration: none; }
-  .nav a:hover { background: rgba(196,154,75,0.14); color: var(--ink-900); }
-  .nav a.here { background: var(--ink-900); color: var(--parchment-50); }
-  .crumb { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.22em; font-size: 11px; color: var(--text-muted); }
-  .count { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--gold-700); }
-  .spacer { flex: 1; }
+/* Stiff leather flapper, fixed at its brass rivet. */
+.clicker { top:7.6%; left:48.05%; width:3.5%; height:10%; transform-origin:50% 11%; filter:drop-shadow(2px 3px 2px #000a); }
+.clicker::before,.clicker::after { display:none; }
+.clicker img { width:100%;height:100%;object-fit:fill;display:block; }
+@media(max-width:600px){.clicker{top:7.6%;left:48.05%;width:3.5%;height:10%}}
+@media(prefers-reduced-motion:reduce){.clicker.hit{animation:none}}
 
-  /* toolbar */
-  .toolbar { max-width: 1400px; margin: 0 auto; padding: 0 30px 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-  .search { position: relative; flex: 1; min-width: 220px; max-width: 360px; }
-  .search input { width: 100%; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; padding: 10px 14px 10px 34px;
-    border: var(--hairline); border-radius: 999px; background: var(--surface-card); color: var(--ink-900); outline: none; }
-  .search input::placeholder { color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.16em; font-size: 10px; }
-  .search .ic { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-faint); font-size: 13px; }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 10px; padding: 7px 12px;
-    border-radius: 999px; border: 1px solid var(--border-soft); background: transparent; color: var(--ink-700); cursor: pointer; transition: all var(--dur-fast) var(--ease-quiet); }
-  .chip:hover { border-color: var(--ink-900); }
-  .chip.on { background: var(--ink-900); color: var(--parchment-50); border-color: var(--ink-900); }
-  .seg { display: inline-flex; border: var(--hairline); border-radius: 999px; overflow: hidden; }
-  .seg button { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.14em; font-size: 10px; padding: 8px 14px; background: transparent; border: none; cursor: pointer; color: var(--ink-700); }
-  .seg button.on { background: var(--merlot); color: #f2e9dd; }
-  select.sort { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; font-size: 10px; padding: 8px 12px; border: var(--hairline); border-radius: 999px; background: var(--surface-card); color: var(--ink-700); cursor: pointer; }
+.guidance-title{font:11px monospace;letter-spacing:.22em;text-transform:uppercase;color:#d4bd8c;margin:0 0 18px}.guidance{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:850px;margin:0 auto}.guidance .category{padding:9px 15px;font:10px monospace;letter-spacing:.1em;background:transparent;border:1px solid #b9954d55;color:#c7c5d1}.guidance .category.selected{background:#e9dfc8;color:#151a38;border-color:#e9dfc8}.guidance .category:hover{border-color:#e9dfc8}.category-note{font:11px monospace;color:#aaa7b4;margin:14px 0 10px;min-height:16px}.instrument{width:min(65vh,100%)}.guidance-result{max-width:480px;margin:20px auto 0;padding:18px;border-top:1px solid #b9954d44}.guidance-result h2{font:16px Georgia,serif;color:#e7cf99;font-weight:400;margin:0 0 8px}.guidance-result p{font:11px/1.6 monospace;color:#a8a6b5;margin:0}.guidance-result[hidden]{display:none}@media(max-width:600px){.guidance{gap:6px}.guidance .category{padding:8px 11px;font-size:9px}.instrument{width:100%}main{padding-top:22px}}
 
-  main { max-width: 1400px; margin: 0 auto; padding: 26px 30px 140px; }
+#tarot-card{padding:0;border:1px solid #caa65c88;border-radius:14px;background:#0b102b;color:#eee5d2;max-width:min(94vw,560px);max-height:94dvh;overflow:auto}#tarot-card::backdrop{background:#030615dc}#tarot-card img{display:block;max-width:100%;width:auto;height:auto;max-height:78dvh;margin:auto}#tarot-card form{position:sticky;top:0;display:flex;justify-content:flex-end;background:#0b102b;padding:8px}#tarot-card button{padding:8px 16px}#view-card{margin-top:14px}.guidance-result img{display:block;width:160px;height:auto;margin:14px auto;border-radius:8px}
 
-  /* ===== GRID VIEW ===== */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 22px; }
-  .card { position: relative; cursor: pointer; }
-  .card .thumb { position: relative; border-radius: var(--radius-md); overflow: hidden; border: var(--hairline); background: var(--night-800); aspect-ratio: 4/5; }
-  .card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur-slow) var(--ease-quiet); }
-  .card:hover .thumb img { transform: scale(1.05); }
-  .card .id { position: absolute; top: 10px; left: 10px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.16em;
-    background: rgba(10,10,38,0.62); color: var(--gold-200); padding: 4px 8px; border-radius: 6px; }
-  .card .pick { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.8);
-    background: rgba(10,10,38,0.35); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; opacity: 0; transition: opacity var(--dur-fast); }
-  .card:hover .pick, .card.sel .pick { opacity: 1; }
-  .card.sel .pick { background: var(--gold-500); border-color: var(--gold-500); color: var(--night-900); }
-  .card.sel .thumb { outline: 3px solid var(--gold-500); outline-offset: 2px; }
-  .card .cap { padding: 10px 2px 0; }
-  .card .ttl { font-family: var(--font-serif); font-size: 17px; line-height: 1.16; letter-spacing: -0.01em; }
-  .card .tags { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-top: 5px; display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
-  .pal { display: inline-flex; gap: 3px; margin-left: auto; }
-  .pal i { width: 11px; height: 11px; border-radius: 3px; border: 1px solid rgba(0,0,0,0.12); }
+/* Floating card: leave the instrument visible around the reveal. */
+#tarot-card{border:0;background:transparent;box-shadow:none;padding:0;overflow:visible;max-width:90vw;max-height:none;width:max-content;border-radius:0}
+#tarot-card::backdrop{background:rgba(3,6,21,.24)}
+#tarot-card img{width:auto;max-width:80vw;height: min(54dvh,490px);max-height:54dvh;object-fit:contain;border:0;border-radius:5%}
+#tarot-card form{position:absolute;top:-30px;right:0;background:transparent;padding:0;z-index:2}
+#tarot-card form button{font-size:10px;padding:4px 9px;background:#0b102bcc;border:0}
+#tarot-card form{gap:8px;align-items:center}#tarot-card .open-card{font:10px monospace;letter-spacing:.16em;text-transform:uppercase;color:#e9d5a2;text-decoration:none;padding:4px 9px;background:#0b102bcc;border-radius:30px}#tarot-card .open-card:focus-visible{outline:2px solid white;outline-offset:3px}
+.card-turn{perspective:1200px;width:min(36dvh,326.67px,80vw);height:min(54dvh,490px,120vw)}.card-faces{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s ease}#tarot-card.flipped .card-faces{transform:rotateY(180deg)}#tarot-card .card-front,.card-back{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}#tarot-card .card-front{max-height:none;max-width:none;object-fit:contain}.card-back{transform:rotateY(180deg);border-radius:5%;background:#eee0c4;color:#18295c;padding:7% 9%;display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:inset 0 0 30px #ad86494d;overflow:auto}.card-back h2{font:clamp(16px,2.6dvh,24px) Georgia,serif;margin:12px 0 18px}.card-back p{font:clamp(12px,1.8dvh,16px)/1.5 Georgia,serif;margin:0 0 14px}.card-back .reflection{font-style:italic;margin-top:8px}.card-number{font:20px Georgia,serif}.card-brand{font:9px sans-serif;letter-spacing:.35em;margin-top:12px}@media(prefers-reduced-motion:reduce){.card-faces{transition:none}}
 
-  /* ===== TABLE VIEW ===== */
-  table { width: 100%; border-collapse: collapse; }
-  thead th { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted);
-    text-align: left; padding: 10px 14px; border-bottom: var(--hairline); position: sticky; top: 132px; background: var(--parchment-50); }
-  tbody tr { border-bottom: 1px solid var(--border-soft); cursor: pointer; transition: background var(--dur-fast); }
-  tbody tr:hover { background: rgba(196,154,75,0.08); }
-  tbody tr.sel { background: rgba(196,154,75,0.16); }
-  td { padding: 10px 14px; vertical-align: middle; }
-  td.tn img { width: 54px; height: 42px; object-fit: cover; border-radius: 6px; border: var(--hairline); display: block; }
-  td.idc { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; color: var(--gold-700); white-space: nowrap; }
-  td.ttlc { font-family: var(--font-serif); font-size: 18px; }
-  td.metac { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
-  td.dim { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--text-muted); white-space: nowrap; }
+#tarot-card .card-front,#result-card{border-radius:0;clip-path:inset(0.5% round 7% / 4.7%)}
 
-  .empty { text-align: center; padding: 80px 0; font-family: var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; font-size: 12px; color: var(--text-faint); }
+#state{position:absolute;width:1px;height:1px;min-height:0;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
-  /* ===== detail drawer ===== */
-  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 94vw); z-index: 70; background: var(--surface-card);
-    border-left: var(--hairline); box-shadow: var(--shadow-lg); transform: translateX(100%); transition: transform var(--dur-base) var(--ease-quiet); overflow: auto; }
-  .drawer.on { transform: translateX(0); }
-  .drawer .dimg { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
-  .drawer .dbody { padding: 26px 30px 40px; }
-  .drawer .x { position: absolute; top: 16px; right: 18px; background: rgba(10,10,38,0.5); color: #fff; border: none; width: 34px; height: 34px; border-radius: 999px; cursor: pointer; font-size: 16px; }
-  .drawer .did { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-700); }
-  .drawer h2 { font-family: var(--font-serif); font-weight: 500; font-size: 34px; line-height: 1.08; letter-spacing: -0.015em; margin: 8px 0 18px; }
-  .drawer .meta-grid { display: grid; grid-template-columns: 100px 1fr; gap: 10px 16px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; }
-  .drawer .meta-grid .k { color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.16em; font-size: 9.5px; padding-top: 2px; }
-  .drawer .meta-grid .v { color: var(--text-primary); }
-  .drawer .palrow { display: flex; gap: 8px; margin-top: 4px; }
-  .drawer .palrow i { width: 30px; height: 30px; border-radius: 7px; border: var(--hairline); position: relative; }
-  .tagpills { display: flex; gap: 7px; flex-wrap: wrap; }
-  .tagpills span { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border-soft); color: var(--ink-700); }
-  .dactions { display: flex; gap: 10px; margin-top: 26px; }
-  .btn { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.2em; font-size: 11px; padding: 12px 20px; border-radius: 999px; cursor: pointer; border: 1px solid transparent; }
-  .btn.gold { background: var(--grad-gold); color: var(--night-900); }
-  .btn.ghost { background: transparent; border-color: var(--ink-900); color: var(--ink-900); }
+.controls{margin:18px 0 10px;flex-wrap:wrap}
 
-  /* ===== compose bar ===== */
-  .compose { position: fixed; left: 50%; transform: translateX(-50%) translateY(140%); bottom: 26px; z-index: 65;
-    background: var(--night-800); color: var(--text-on-night); border: var(--hairline-night); border-radius: 999px; box-shadow: var(--shadow-night);
-    padding: 12px 14px 12px 24px; display: flex; align-items: center; gap: 18px; transition: transform var(--dur-base) var(--ease-quiet); }
-  .compose.on { transform: translateX(-50%) translateY(0); }
-  .compose .n { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; }
-  .compose .thumbs { display: flex; }
-  .compose .thumbs img { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; border: 2px solid var(--night-800); margin-left: -8px; }
-  .compose .clear { background: none; border: none; color: var(--text-on-night-muted); cursor: pointer; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; }
-  .compose .go { background: var(--grad-gold); color: var(--night-900); border: none; border-radius: 999px; padding: 10px 18px; cursor: pointer; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
-  .article-preview { cursor: default; }
-  .article-preview:hover .thumb img { transform: none; }
-  .article-preview .pick { display: none; }
-  /* Category controls are temporarily hidden, ready to restore. */
-  #themechips[hidden] { display: none !important; }
-  #count { display: none !important; }
-  .collection-kinds[hidden] { display: none !important; }
-  /* Display controls are temporarily hidden; the collection stays in grid view. */
-  #sort, #viewseg { display: none !important; }
-  .collection-search { justify-content: center; }
-  .collection-search .search { flex: 0 1 360px; min-width: 0; width: 100%; }
-  .collection-search > .spacer { display: none; }
+@font-face{font-family:Marzo;src:url('Marzo-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:block}
+header a{font-family:Marzo,sans-serif;font-size:26px;font-weight:400;letter-spacing:.25em;color:#d6b776}
+.card-brand{font-family:Marzo,sans-serif}
+#tarot-card{position:absolute;left:50%;right:auto;bottom:auto;margin:0;transform:translateX(-50%);z-index:30}
+.card-turn{cursor:pointer}.card-turn:focus-visible{outline:2px solid #d6b776;outline-offset:4px;border-radius:5%}
+/* Uniform 2:3 faces; artwork is contained without stretching. */
+.card-turn{aspect-ratio:2/3}.card-front{object-position:center;object-fit:contain}
+.card-back.has-scroll{padding:0;background:transparent;overflow:hidden;box-shadow:none;border-radius:0}.card-back.has-scroll img{width:100%;height:100%;object-fit:contain;display:block}#tarot-card.scroll-card .card-turn{outline:none;border:0;box-shadow:none;background:transparent}#tarot-card.scroll-card .card-faces{transition:none}#tarot-card.scroll-card.flipped .card-back{animation:unravel 1.15s cubic-bezier(.2,.7,.25,1) both}#tarot-card.scroll-card .card-back img{border-radius:0} @keyframes unravel{from{clip-path:inset(0 0 92% 0)}to{clip-path:inset(0 0 0 0)}}@media(prefers-reduced-motion:reduce){#tarot-card.scroll-card.flipped .card-back{animation:none}}
+/* Card overview */
+.collection{max-width:900px;margin:55px auto 0;padding-top:32px;border-top:1px solid #caa65c55}
+.collection h2{color:#e9d5a2;font:normal 30px/1.2 Georgia,serif;margin:0 0 12px}
+.collection p{font:14px/1.5 Georgia,serif;color:#cec5b5;margin:0 0 25px}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:22px 14px;text-align:center}
+.card-tile{padding:0;background:transparent;border:0;border-radius:0;color:#e9d5a2;letter-spacing:0;text-transform:none;font:14px/1.3 Georgia,serif;min-width:0}
+.card-tile img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:5%;margin:0 0 8px;box-shadow:0 4px 14px #0008}
+.card-tile:hover img,.card-tile:focus-visible img{outline:2px solid #dbbb74;outline-offset:3px}
+.card-tile .number{display:block;font:11px/1.7 monospace;color:#ae9871}
+.open-collection{font:11px monospace;text-transform:uppercase;letter-spacing:.16em;color:#e9d5a2;background:#171e3d;border:1px solid #b9954d77;border-radius:30px;padding:13px 24px;text-decoration:none}
+.open-collection:hover{border-color:#e9d5a2}
+#tarot-card .close-card{position:absolute;top:-34px;right:0;z-index:10;padding:5px 10px;font:16px/1 sans-serif;color:#fff;background:#0b102bdd}
+#tarot-card .card-turn{width:min(46.67dvh,493px,82vw);height:min(70dvh,740px,123vw)}
+#tarot-card .card-front{height:100%;max-height:none;max-width:none;width:100%}
+#tarot-card .card-back.has-scroll img{width:100%;height:100%;max-height:none;max-width:none;object-fit:contain}
+@media(max-width:600px){.card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 9px}.collection{padding:28px 8px 0}.card-tile{font-size:12px}}
 
-/* Native homepage gallery: no landing screen or embedded asset editor. */
-header { background: rgba(14,19,55,.86) !important; backdrop-filter: blur(16px); }
-.home-bar { position: relative; height: 70px; display:flex; align-items:center; padding:0 44px; border-bottom:1px solid rgba(214,178,112,.25); }
-.home-tab { font-family: var(--font-mono); font-size:10px; font-weight:300; text-transform:uppercase; letter-spacing:.2em; color:rgb(2,0,255); text-decoration:none; }
-.home-logo { position:absolute; left:50%; transform:translateX(-50%); display:block; width:180px; }
-.home-logo { font-family:var(--font-display); font-size:22px; font-weight:300; text-transform:uppercase; letter-spacing:.3em; text-align:center; color:#cfa74e; text-decoration:none; }
-.collection-search { padding-top:16px; }
-@media(max-width:600px){.home-bar{padding:0 16px}.home-logo{width:130px;left:auto;right:16px;transform:none}}
-</style>
-<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('mecmua-theme')||'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}</script>
-<script defer src="/shared/dark-toggle.js"></script>
-</head>
-<body>
-  <header>
-    <div class="home-bar">
-      <a class="home-tab" href="/index.html" aria-current="page">Mistik Müze</a>
-      <a class="home-logo" href="/index.html" aria-label="Mecmûa home">mecmûa</a>
-      <span id="count" hidden></span>
-    </div>
-    <div class="toolbar collection-kinds" hidden role="group" aria-label="Collection type">
-      <button class="chip on" data-kind="all" aria-pressed="true">All</button>
-      <button class="chip" data-kind="images" aria-pressed="false">Art &amp; Images</button>
-      <button class="chip" data-kind="articles" aria-pressed="false">Articles &amp; Stories</button>
-    </div>
-    <div class="toolbar collection-search">
-      <div class="search"><span class="ic">⌕</span><input id="q" placeholder="Search Mistik Müze" /></div>
-      <div class="chips" id="themechips" hidden></div>
-      <div class="spacer"></div>
-      <select class="sort" id="sort">
-        <option value="id">Sort · Collection №</option>
-        <option value="title">Sort · Title</option>
-        <option value="theme">Sort · Theme</option>
-      </select>
-      <div class="seg" id="viewseg">
-        <button data-v="grid" class="on">Grid</button>
-        <button data-v="table">Table</button>
-      </div>
-    </div>
-  </header>
+#collection { display:none }
+main { display:flex; flex-direction:column; padding-block:12px }
+.instrument { order:-1; width:min(100%, max(160px, 100svh - 240px)); margin:0 auto }
+.controls { margin:14px 0 0 }
+</style></head><body><header><a href="/">MECMÛA</a></header><main><div class="controls"><button id="spin">Spin the wheel</button><button id="mute" aria-pressed="false">Sound on</button></div><div class="instrument" id="instrument"><img class="layer" src="wheel.png" alt="Carved wooden wheel with a lapis and green gemstone world and gold centre"><div class="world" id="world"><img src="wheel.png" alt="" draggable="false"></div><div class="hub"><img src="wheel.png" alt=""></div><button class="centre-button" id="centre" aria-label="Spin the wheel"></button><div class="clicker" id="clicker" aria-hidden="true"><img src="leather-clicker.png" alt=""></div></div><p id="state" role="status" aria-live="polite">Ready</p><section id="guidance-result" class="guidance-result" hidden aria-live="polite"><h2 id="result-title"></h2><p id="result-description">Your chosen images and guidance will appear here once added.</p><img id="result-card" src="https://raw.githubusercontent.com/deryadilaraa/mecmua-world/main/dist/previews/wheel/00-the-beginning.png" alt="0 · The Beginning — a brown-skinned woman rising in white cloth through a cobalt and violet starry sky" hidden><button id="view-card" hidden>Open your card</button></section><section id="collection" class="collection"><h2>The tarot collection</h2><p>Choose a card to see its artwork and scroll.</p><div id="card-grid" class="card-grid"></div></section></main><dialog id="tarot-card" aria-label="0 · The Beginning"><button type="button" class="close-card" aria-label="Close card">×</button><div class="card-turn" role="button" tabindex="0" aria-label="Flip card to read its message" aria-pressed="false"><div class="card-faces"><img class="card-front" src="https://raw.githubusercontent.com/deryadilaraa/mecmua-world/main/dist/previews/wheel/00-the-beginning.png" alt="0 · The Beginning, Mecmûa tarot card"><section class="card-back" inert aria-hidden="true"><span class="card-number">0</span><h2>The Beginning</h2><p>You do not need to see the whole path to take the first step.</p><p>Meet what is opening with curiosity. Let yourself begin before you have every answer.</p><p class="reflection">What small step feels alive to you?</p><span class="card-brand">MECMÛA</span></section></div></div></dialog><script>
+(()=>{'use strict';const world=document.getElementById('world'),instrument=document.getElementById('instrument'),clicker=document.getElementById('clicker'),spin=document.getElementById('spin'),centre=document.getElementById('centre'),mute=document.getElementById('mute'),state=document.getElementById('state');let angle=0,running=false,frame=0,muted=false,context,buffer,drag=null,lastTick=-1,lastVoice=0,spinBuffer,source,spinGain,loading;let selectedCategory='all',selectedLabel='All';const categoryButtons=Array.from(document.querySelectorAll('.category'));const result=document.getElementById('guidance-result');function lockCategories(locked){categoryButtons.forEach(b=>b.disabled=locked);}categoryButtons.forEach(b=>b.addEventListener('click',()=>{if(running)return;selectedCategory=b.dataset.category;selectedLabel=b.textContent;categoryButtons.forEach(x=>{const on=x===b;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on));});document.getElementById('category-note').textContent=selectedCategory==='all'?'A little of everything':selectedCategory==='tarot'?'22 tarot cards':selectedLabel+' · your collection to come';result.hidden=true;state.textContent='Ready';}));const step=15,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clicks=[.05,.13,.21,.299,.394,.474,.564,.644,.723,.813,.903,.988,1.073,1.157,1.232,1.322,1.447,1.596,1.766,1.931,2.125,2.33];
+const fastClicks=clicks.filter(t=>t<1.2),timeline=[...fastClicks,...fastClicks.map(t=>t+1.2),...fastClicks.map(t=>t+2.4),...clicks.filter(t=>t>=1.2).map(t=>t+2.4)];
+async function audio(){try{context ||= new(window.AudioContext||window.webkitAudioContext)();if(context.state==='suspended')await context.resume();if(!loading)loading=fetch('wheel-click.mp3').then(r=>{if(!r.ok)throw Error('Audio unavailable');return r.arrayBuffer();}).then(b=>context.decodeAudioData(b)).then(raw=>{buffer=raw;const sr=raw.sampleRate,first=Math.round(sr*1.2),tail=raw.length-first;spinBuffer=context.createBuffer(raw.numberOfChannels,first*3+tail,sr);for(let c=0;c<raw.numberOfChannels;c++){const x=raw.getChannelData(c),y=spinBuffer.getChannelData(c);for(let i=0;i<3;i++)y.set(x.subarray(0,first),i*first);y.set(x.subarray(first),first*3);}});await loading;return true;}catch(e){loading=null;state.textContent='Sound could not load. Try again.';return false;}}
+function updateMute(){mute.textContent=muted?'Sound off':'Sound on';mute.setAttribute('aria-pressed',String(muted));if(spinGain)spinGain.gain.value=muted?0:.7;}
+function tick(recordedSpin=false){clicker.classList.remove('hit');void clicker.offsetWidth;clicker.classList.add('hit');if(recordedSpin||muted||!context||!buffer||context.state!=='running')return;const now=context.currentTime;if(now-lastVoice<.025)return;lastVoice=now;const click=context.createBufferSource(),gain=context.createGain();click.buffer=buffer;gain.gain.value=.65;click.connect(gain);gain.connect(context.destination);click.start(0,.042,.045);}
+function render(a,recordedSpin=false){const before=Math.floor(angle/step),after=Math.floor(a/step);angle=a;world.style.transform=`rotate(${angle}deg)`;if(before!==after&&!recordedSpin)tick();}
+const cardDialog=document.getElementById('tarot-card'),cardThumb=document.getElementById('result-card'),viewCard=document.getElementById('view-card');let revealId=0;async function showCard(){const id=++revealId;try{await cardFront.decode();const messageImage=cardBack.querySelector("img");if(messageImage)await messageImage.decode();}catch(e){return;}if(id!==revealId||running)return;const r=instrument.getBoundingClientRect();const cardHeight=Math.min(innerHeight*.70,740,innerWidth*1.23);cardDialog.style.top=Math.max(scrollY+40,scrollY+r.top+r.height*.4785-cardHeight/2)+'px';cardDialog.show();cardDialog.querySelector(".card-turn").focus({preventScroll:true});}document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cardDialog.open)cardDialog.close();});const flipButton=cardDialog.querySelector('.card-turn'),cardBack=cardDialog.querySelector('.card-back'),cardFront=cardDialog.querySelector('.card-front');function setFlip(on){cardDialog.classList.toggle('flipped',on);flipButton.setAttribute('aria-label',on?'Flip card to artwork':'Flip card to read its message');flipButton.setAttribute('aria-pressed',String(on));cardBack.inert=!on;cardBack.setAttribute('aria-hidden',String(!on));cardFront.setAttribute('aria-hidden',String(on));}flipButton.addEventListener('click',()=>setFlip(!cardDialog.classList.contains('flipped')));flipButton.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setFlip(!cardDialog.classList.contains('flipped'));}});let dismissUntil=0;document.addEventListener('pointerdown',e=>{if(cardDialog.open&&!cardDialog.contains(e.target)){dismissUntil=performance.now()+500;cardDialog.close();e.preventDefault();e.stopImmediatePropagation();}},true);document.addEventListener('click',e=>{if(performance.now()<dismissUntil){e.preventDefault();e.stopImmediatePropagation();}},true);cardDialog.addEventListener('close',()=>setFlip(false));viewCard.addEventListener('click',()=>showCard());cardDialog.addEventListener('click',e=>{if(e.target===cardDialog){const r=cardDialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cardDialog.close();}});
+const tarotDeck=[{"number":0,"title":"The Beginning","src":"tarot-revised/00-front.webp","scroll":"tarot-revised/00-scroll.webp","message":"There are no rules to this thing we call life. You can always start again. This time, intend to do it joyfully."},{"number":1,"title":"Magic","src":"tarot-revised/01-front.webp","scroll":"tarot-revised/01-scroll.webp","message":"Your wish is your command."},{"number":2,"title":"The Sacred","src":"tarot-revised/02-front.webp","scroll":"tarot-revised/02-scroll.webp","message":"You already know what to do."},{"number":3,"title":"Mother Nature","src":"tarot-revised/03-front.webp","scroll":"tarot-revised/03-scroll.webp","message":"Without you, there would be nothing, no life, no love, no warmth. You are the creator of your universe."},{"number":4,"title":"The Foundation","src":"tarot-revised/04-front.webp","scroll":"tarot-revised/04-scroll.webp","message":"It does not matter what you do, have or want. That can change with the winds. Your inner anchor is the first step of the way to knowing, doing, and having."},{"number":5,"title":"The Bearer of Knowledge","src":"tarot-revised/05-front.webp","scroll":"tarot-revised/05-scroll.webp","message":"Use your words to connect, enlighten and empower. The hidden gems of knowledge you have stored up until now are your power."},{"number":6,"title":"Choose Love","src":"tarot-revised/06-front.webp","scroll":"tarot-revised/06-scroll.webp","message":"When in doubt, choose love. God is love. You are love. Love is the only real choice."},{"number":7,"title":"The Time Is Now","src":"tarot-revised/07-front.webp","scroll":"tarot-revised/07-scroll.webp","message":"Action cures fear, worry and anxiety. The path lights up with every step. The time is now."},{"number":8,"title":"Gentle Power","src":"tarot-revised/08-front.webp","scroll":"tarot-revised/08-scroll.webp","message":"Softness, silence and sweetness have more sway. Use the feather to get your way."},{"number":9,"title":"Sweet Silence","src":"tarot-revised/09-front.webp","scroll":"tarot-revised/09-scroll.webp","message":"Did you ever stop to think that it was your light that was guiding others? Sometimes, you need to take a moment to remember that you are the light."},{"number":10,"title":"The Turning","src":"tarot-revised/10-front.webp","scroll":"tarot-revised/10-scroll.webp","message":"The endless cycle turns another turn. Every living thing is in constant motion. It must be. Sometimes all you need for a change of luck, is to keep moving, and to spin the wheel again."},{"number":11,"title":"The Integrous","src":"tarot-revised/11-front.webp","scroll":"tarot-revised/11-scroll.webp","message":"Once lost, you can get everything back except your time and your integrity."},{"number":12,"title":"Surrender & See","src":"tarot-revised/12-front.webp","scroll":"tarot-revised/12-scroll.webp","message":"The view from the bottom is just a bird’s-eye view of a map for another realm."},{"number":13,"title":"My Friend, The End.","src":"tarot-revised/13-front.webp","scroll":"tarot-revised/13-scroll.webp","message":"The end is the pause between one end and another beginning. It is like purgatory. Just walk forward and remember — the end loved you too."},{"number":14,"title":"Gentle Art of Life","src":"tarot-revised/14-front.webp","scroll":"tarot-revised/14-scroll.webp","message":"When you master balance, you will live like the Gods."},{"number":15,"title":"Earthly Pleasures","src":"tarot-revised/15-front.webp","scroll":"tarot-revised/15-scroll.webp","message":"Everything in moderation is key. All the pain, pleasure and passion you feel have their purpose in the play of life, as long as you remember the rules of the game."},{"number":16,"title":"Let Go","src":"tarot-revised/16-front.webp","scroll":"tarot-revised/16-scroll.webp","message":"The solution is always simple. Just let go."},{"number":17,"title":"The Stars","src":"tarot-revised/17-front.webp","scroll":"tarot-revised/17-scroll.webp","message":"Keep shining — you got this."},{"number":18,"title":"Guardian of the Night","src":"tarot-revised/18-front.webp","scroll":"tarot-revised/18-scroll.webp","message":"The night is when the day rests, when the stars shine, and when the guardians of the night show us things we could never have seen in the daylight."},{"number":19,"title":"Let There Be Light","src":"tarot-revised/19-front.webp","scroll":"tarot-revised/19-scroll.webp","message":"You have no idea of the creative power you hold within you. God, the universe, stars and the sun - all are in you. As within, so without."},{"number":20,"title":"The Eye at the Gate","src":"tarot-revised/20-front.webp","scroll":"tarot-revised/20-scroll.webp","message":"The only judgement you will face is the judgement you have placed."},{"number":21,"title":"Seven Earths","src":"tarot-revised/21-front.webp","scroll":"tarot-revised/21-scroll.webp","message":"Like the layers of the earth, the wonders of the world, and the mysteries within you—there is always more to discover."}];
+let drawBag=[];
+function drawTarot(){if(!drawBag.length){drawBag=tarotDeck.slice();for(let i=drawBag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[drawBag[i],drawBag[j]]=[drawBag[j],drawBag[i]];}}return drawBag.pop();}
+function selectTarot(card){setFlip(false);const hasScroll=Boolean(card.scroll);cardDialog.classList.toggle("scroll-card",hasScroll);cardFront.src=card.src;cardFront.alt=card.number+" · "+card.title;cardDialog.setAttribute("aria-label",cardFront.alt);cardThumb.src=card.src;cardThumb.alt=cardFront.alt;cardBack.classList.toggle("has-scroll",hasScroll);if(hasScroll){const image=document.createElement("img");image.src=card.scroll;image.alt=card.message;cardBack.replaceChildren(image);return;}cardBack.innerHTML="<span class=card-number>"+card.number+"</span><h2>"+card.title+"</h2><p>Scroll coming soon.</p><span class=card-brand>MECMÛA</span>";}
 
-  <main><div id="stage" class="grid"></div></main>
+const grid=document.getElementById('card-grid');
+for(const card of tarotDeck){
+  const tile=document.createElement('button');
+  tile.type='button';tile.className='card-tile';
+  tile.setAttribute('aria-label','Open card '+card.number+': '+card.title);
+  const img=document.createElement('img');img.src=card.src;img.alt='';img.loading='lazy';
+  const number=document.createElement('span');number.className='number';number.textContent=String(card.number).padStart(2,'0');
+  const name=document.createElement('span');name.textContent=card.title;
+  tile.append(img,number,name);
+  tile.addEventListener('click',()=>{
+    if(running)return;
+    if(cardDialog.open)cardDialog.close();
+    selectTarot(card);
+    instrument.scrollIntoView({behavior:'instant',block:'center'});
+    showCard();
+  });
+  grid.append(tile);
+}
+cardDialog.querySelector('.close-card').addEventListener('click',()=>cardDialog.close());
 
-  <aside class="drawer" id="drawer"></aside>
-  <div class="compose" id="compose">
-    <span class="n" id="composeN">0 selected</span>
-    <div class="thumbs" id="composeThumbs"></div>
-    <button class="clear" id="composeClear">Clear</button>
-    <button class="go" id="composeGo">Compose issue →</button>
-  </div>
+function finish(a){lockCategories(false);document.getElementById('result-title').textContent=selectedCategory==='all'?'Your guidance collection':selectedLabel;result.hidden=false;const hasCard=selectedCategory==='tarot'||selectedCategory==='all';result.hidden=hasCard;cardThumb.hidden=viewCard.hidden=true;document.getElementById('result-description').textContent=hasCard?'0 · The Beginning':'Your chosen images and guidance will appear here once added.';if(hasCard){selectTarot(drawTarot());document.getElementById('result-title').textContent='Your Tarot card';if(!cardDialog.open)showCard();}if(source){try{source.stop();}catch(e){}source=null;}render(a,true);running=false;spin.disabled=centre.disabled=false;state.textContent='At rest';}
+async function launch(turns=5,duration=6800,direction=1){if(running||performance.now()<dismissUntil)return;++revealId;if(cardDialog.open)cardDialog.close();running=true;lockCategories(true);result.hidden=true;spin.disabled=centre.disabled=true;state.textContent='Preparing…';const ready=await audio();const start=angle,target=start+direction*step*(timeline.length+.5);if(reduced){finish(target);return;}state.textContent='Turning…';if(ready){source=context.createBufferSource();spinGain=context.createGain();source.buffer=spinBuffer;spinGain.gain.value=muted?0:.7;source.connect(spinGain);spinGain.connect(context.destination);}const now=()=>ready?context.currentTime:performance.now()/1000;const t0=now()+.035;if(ready)source.start(t0);const endTime=ready?spinBuffer.duration:timeline[timeline.length-1]+.4;let current=0;const times=[0,...timeline,endTime];function advance(){const elapsed=Math.max(0,now()-t0);while(current<timeline.length&&elapsed>=timeline[current]){tick(true);current++;}const k=Math.min(current,timeline.length);const lo=times[k],hi=times[k+1],p=Math.min(1,Math.max(0,(elapsed-lo)/Math.max(.001,hi-lo)));const units=k+p*(k===timeline.length?.5:1);render(start+direction*step*units,true);if(elapsed<endTime)frame=requestAnimationFrame(advance);else finish(target);}frame=requestAnimationFrame(advance);}
+function pointerAngle(e){const r=instrument.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height*.4785),e.clientX-(r.left+r.width*.498))*180/Math.PI;}
+world.addEventListener('pointerdown',e=>{if(running||cardDialog.open||performance.now()<dismissUntil||e.button!==0)return;audio();world.setPointerCapture(e.pointerId);drag={pointer:e.pointerId,last:pointerAngle(e),start:angle,time:performance.now(),speed:0,previousTime:performance.now()};state.textContent='Turning…';});world.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.pointer)return;const a=pointerAngle(e),d=((a-drag.last+540)%360)-180,now=performance.now(),dt=Math.max(1,now-drag.previousTime);drag.speed=.6*drag.speed+.4*d/dt;render(angle+d);drag.last=a;drag.previousTime=now;});function release(e){if(!drag||e.pointerId!==drag.pointer)return;const speed=performance.now()-drag.previousTime<130?drag.speed:0,moved=Math.abs(angle-drag.start);drag=null;if(moved<4){launch();return;}if(Math.abs(speed)>.04)launch(Math.min(5,Math.max(.2,Math.abs(speed)*2)),Math.min(6500,1800+Math.abs(speed)*3000),Math.sign(speed));else finish(Math.round(angle/step)*step+step/2);}world.addEventListener('pointerup',release);world.addEventListener('pointercancel',e=>{if(drag){drag=null;state.textContent='Ready';}});spin.addEventListener('click',()=>launch());centre.addEventListener('click',()=>launch());mute.addEventListener('click',()=>{muted=!muted;if(!muted)audio();updateMute();});window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);if(source){try{source.stop();}catch(e){}}if(context)context.suspend();});
 
-  <script>
-    const DIR = '/assets/imagery/';
-    const A = [
-      { f:'crescent-moon-pink-clouds.jpg', t:'Crescent at Dusk', themes:['Cosmos'], motifs:['Moon','Sky'], pal:['#e7a6b1','#2a2350','#caa07f'] },
-      { f:'embroidered-eye-crescent-moon.jpg', t:'The Watchful Eye', themes:['Folk'], motifs:['Symbol','Moon'], pal:['#1e2278','#c49a4b','#c0186f'] },
-      { f:'gold-sun-red-spiral-sky.jpg', t:'Spiral Sun', themes:['Cosmos'], motifs:['Sun'], pal:['#c02a23','#e3a637','#6e1f2a'] },
-      { f:'horse-line-art-blue.jpg', t:'Horse, in Line', themes:['Myth'], motifs:['Horse','Drawing'], pal:['#2438c4','#d8ccb4','#1a2a8c'] },
-      { f:'horses-in-misty-valley.jpg', t:'Valley of Horses', themes:['Myth'], motifs:['Horse','Landscape'], pal:['#8a8a78','#5a6b5a','#c9c2b0'] },
-      { f:'lion-stars-vintage-collage.jpg', t:'Lion & Stars', themes:['Myth'], motifs:['Collage','Animal'], pal:['#b5832f','#2a2350','#8c1c2e'] },
-      { f:'meteor-over-blue-fields.jpg', t:'Meteor over Fields', themes:['Cosmos'], motifs:['Landscape','Sky'], pal:['#1a2a8c','#2f6b4f','#e3a637'] },
-      { f:'monet-style-willow-pond.jpg', t:'The Willow Pond', themes:['Nature'], motifs:['Painting','Water'], pal:['#2f6b4f','#5b7a4a','#b0a86a'] },
-      { f:'moon-above-orange-clouds.jpg', t:'Moon, Orange Cloud', themes:['Cosmos'], motifs:['Moon','Sky'], pal:['#e0612f','#e3a637','#45245e'] },
-      { f:'moonrise-white-sands-yucca.webp', t:'Moonrise, White Sands', themes:['Landscape'], motifs:['Moon'], pal:['#c9c2b0','#45245e','#e6ddcb'] },
-      { f:'mother-baby-starry-night.jpg', t:'Mother, Starry Night', themes:['Figure'], motifs:['Cosmos','Figure'], pal:['#1e2278','#c49a4b','#2a2350'] },
-      { f:'night-clouds-starry-sky.jpg', t:'Starred Cloud', themes:['Cosmos'], motifs:['Sky'], pal:['#10103a','#2a2a6e','#5b4a9c'] },
-      { f:'orange-moon-over-waves.jpg', t:'Moon over Waves', themes:['Cosmos'], motifs:['Moon','Sea'], pal:['#e0612f','#1c5f63','#e3a637'] },
-      { f:'red-sun-clouds-relief.jpg', t:'Red Sun Relief', themes:['Cosmos'], motifs:['Sun'], pal:['#c02a23','#e0612f','#6e1f2a'] },
-      { f:'snowy-street-lantern-night.jpg', t:'Lantern, Snow', themes:['Landscape'], motifs:['Night'], pal:['#2a2a6e','#e3a637','#c9c2b0'] },
-      { f:'starry-haired-woman-painting.jpg', t:'Starry-Haired', themes:['Figure'], motifs:['Painting','Figure'], pal:['#45245e','#c49a4b','#2438c4'] },
-      { f:'tern-bird-blue-mosaic.jpg', t:'Tern, in Mosaic', themes:['Folk'], motifs:['Bird','Mosaic'], pal:['#2438c4','#1c5f63','#c49a4b'] },
-      { f:'two-horses-orange-mountain.jpg', t:'Two Horses', themes:['Myth'], motifs:['Horse'], pal:['#e0612f','#c25a3a','#6e1f2a'] },
-      { f:'woman-gold-sun-stars-collage.jpg', t:'Sun & the Self', themes:['Figure'], motifs:['Collage','Cosmos'], pal:['#c49a4b','#e3a637','#1e2278'] },
-      { f:'woman-lantern-golden-willow.jpg', t:'Lantern & Willow', themes:['Figure'], motifs:['Nature','Figure'], pal:['#c49a4b','#b5832f','#2f6b4f'] },
-      { f:'woman-sitting-olive-tree.jpg', t:'Beneath the Olive', themes:['Figure'], motifs:['Nature','Figure'], pal:['#5b7a4a','#b0a86a','#c9c2b0'] },
-      { f:'blue-butterfly-on-leaf.jpg', t:'Blue Morpho', themes:['Nature'], motifs:['Butterfly'], pal:['#2438c4','#2f6b4f','#1c5f63'] },
-      { f:'dark-tulips-feather-grass.webp', t:'Dark Tulips', themes:['Nature'], motifs:['Botanical'], pal:['#5e1a2e','#3f1119','#a3958a'] },
-      { f:'giant-horse-head-sculpture.jpg', t:'The Horse Colossus', themes:['Myth'], motifs:['Sculpture','Horse'], pal:['#a3958a','#1f2a44','#c9c2b0'] },
-      { f:'green-street-dappled-light-painting.jpg', t:'Dappled Street', themes:['Landscape'], motifs:['Painting','Light'], pal:['#2f6b4f','#5b7a4a','#e3a637'] },
-      { f:'horse-tree-blue-folk-print.jpg', t:'Horse & Tree, in Blue', themes:['Folk'], motifs:['Horse','Print'], pal:['#2438c4','#f2e9dd','#1a2a8c'] },
-      { f:'marble-busts-misty-pond.png', t:'Busts in the Mist', themes:['Myth'], motifs:['Sculpture','Water'], pal:['#a3958a','#c9c2b0','#5b7a4a'] },
-      { f:'mourning-cloak-butterfly.jpg', t:'Mourning Cloak', themes:['Nature'], motifs:['Butterfly'], pal:['#3b2a24','#c9a063','#1b1b1b'] },
-      { f:'neon-carousel-twilight-forest.jpg', t:'Carousel at Twilight', themes:['Wonder'], motifs:['Night','Light'], pal:['#5b4a9c','#e0612f','#1f2a44'] },
-      { f:'orange-sunset-clouds-blue-sky.jpg', t:'Sunset Stack', themes:['Cosmos'], motifs:['Sky'], pal:['#e0612f','#e3a637','#2438c4'] },
-      { f:'palm-trees-mosaic-painting.png', t:'Palms, in Mosaic', themes:['Travel'], motifs:['Mosaic','Palm'], pal:['#1c5f63','#2f6b4f','#c9a063'] },
-      { f:'persimmon-tree-misty-cottage.jpg', t:'Persimmon Cottage', themes:['Landscape'], motifs:['Tree','Mist'], pal:['#e0612f','#a3958a','#5b7a4a'] },
-      { f:'purple-sky-meadow-landscape-painting.jpg', t:'Violet Meadow', themes:['Landscape'], motifs:['Painting','Sky'], pal:['#5b4a9c','#45245e','#5b7a4a'] },
-      { f:'saguaro-cactus-night-sky.jpg', t:'Saguaro Night', themes:['Landscape'], motifs:['Night','Desert'], pal:['#1f2a44','#2f6b4f','#16203a'] },
-      { f:'swimmer-sunset-minimal-illustration.jpg', t:'The Swimmer', themes:['Figure'], motifs:['Sea','Minimal'], pal:['#e0612f','#c0186f','#1c5f63'] },
-      { f:'willow-lily-pond-painting.jpg', t:'Willow & Lilies', themes:['Nature'], motifs:['Painting','Water'], pal:['#2f6b4f','#5b7a4a','#b0a86a'] },
-      { f:'woman-birds-canyon-illustration.jpg', t:'Birds over the Canyon', themes:['Figure'], motifs:['Illustration','Birds'], pal:['#c25a3a','#e3a637','#1f2a44'] },
-      { f:'woman-climbing-orange-tree.jpg', t:'The Orange Harvest', themes:['Figure'], motifs:['Tree','Photograph'], pal:['#2f6b4f','#e3a637','#f2e9dd'] },
-      { f:'sacred-art/blue-veil-desert-moon.jpg', t:'Veil under the Moon', themes:['Sacred','Figure'], motifs:['Veil','Moon','Desert'], pal:['#1c2f6e','#3a55a8','#9aa7c4'] },
-      { f:'sacred-art/klein-blue-glass-arch.jpg', t:'The Blue Threshold', themes:['Sacred','Interior'], motifs:['Glass','Klein Blue'], pal:['#1e2278','#5b4a9c','#e6ddcb'] },
-      { f:'sacred-art/sunken-blue-hall.jpg', t:'The Sunken Hall', themes:['Sacred','Interior'], motifs:['Water','Light'], pal:['#3a6e8c','#1f3346','#9fc2cf'] },
-      { f:'sacred-art/blue-mountain-white-figure.jpg', t:'Before the Blue Mountain', themes:['Sacred','Figure'], motifs:['Painting','Figure'], pal:['#7b86b8','#c9a23f','#5b5f8c'] },
-      { f:'sacred-art/night-pool-blue-painting.jpg', t:'Night Pool', themes:['Water','Figure'], motifs:['Painting','Pool','Night'], pal:['#1b3fc4','#141452','#0a0a26'] },
-      { f:'sacred-art/green-pool-swimmers-painting.jpg', t:'The Green Pool', themes:['Water','Figure'], motifs:['Painting','Pool'], pal:['#2f8f5e','#7fbf3f','#123a2a'] },
-      { f:'sacred-art/emerald-glass-water.jpg', t:'Emerald Water', themes:['Water','Nature'], motifs:['Sea','Texture'], pal:['#1f8a5b','#1c6f73','#bcd6cf'] },
-      { f:'sacred-art/red-sun-glass-doors.jpg', t:'Red Sun, Glass', themes:['Cosmos','Interior'], motifs:['Sun','Sea','Window'], pal:['#e7a063','#e0492f','#b5832f'] },
-      { f:'sacred-art/starlit-town-window.jpg', t:'Town of Lamps', themes:['Landscape','Interior'], motifs:['Night','Window','Stars'], pal:['#14204e','#e0a64f','#0a1030'] },
-      { f:'sacred-art/cloud-forest-jungle.jpg', t:'Cloud Forest', themes:['Nature','Landscape'], motifs:['Jungle','Mist'], pal:['#2f4a3a','#9aa7a0','#3a4a4a'] },
-      { f:'sacred-art/pink-white-sands-yucca.jpg', t:'Yucca, White Sands', themes:['Landscape','Cosmos'], motifs:['Desert','Sky'], pal:['#e89bbf','#e3a637','#e6ddcb'] },
-      { f:'art-illustration/artist-studio-angel-mural.jpg', t:'The Angel Mural', themes:['Figure','Sacred'], motifs:['Painting','Studio'], pal:['#c9a063','#7b3a2e','#e6ddcb'] },
-      { f:'art-illustration/blue-arches-abstract-painting.jpg', t:'Blue Arches', themes:['Sacred','Abstract'], motifs:['Painting','Arches'], pal:['#1e3a8c','#3a55a8','#9aa7c4'] },
-      { f:'art-illustration/cobalt-organic-forms-painting.jpg', t:'Cobalt Forms', themes:['Abstract'], motifs:['Painting','Organic'], pal:['#1b3fc4','#2a55b8','#0a1230'] },
-      { f:'art-illustration/crying-woman-sparkling-tears.jpg', t:'Sparkling Tears', themes:['Figure'], motifs:['Portrait','Surreal'], pal:['#3a55a8','#c9a063','#1a2150'] },
-      { f:'art-illustration/crystal-headpiece-portrait.jpg', t:'Crystal Crown', themes:['Figure'], motifs:['Portrait','Jewel'], pal:['#9fc2cf','#c9a063','#2a3358'] },
-      { f:'art-illustration/diver-underwater-blue-painting.jpg', t:'The Diver', themes:['Water','Figure'], motifs:['Painting','Sea'], pal:['#1b4f8c','#123f6c','#0a1f3c'] },
-      { f:'art-illustration/egyptian-profile-blue-hair.jpg', t:'Profile in Blue', themes:['Figure','Myth'], motifs:['Portrait','Egyptian'], pal:['#1e3a8c','#c9a063','#7b3a2e'] },
-      { f:'art-illustration/eye-in-black-sun.jpg', t:'Eye in the Black Sun', themes:['Sacred','Symbol'], motifs:['Eye','Sun'], pal:['#0a0a26','#c9a063','#5b1f24'] },
-      { f:'art-illustration/flute-player-with-cranes.jpg', t:'Flute & Cranes', themes:['Myth','Figure'], motifs:['Birds','Music'], pal:['#2f6b4f','#c9a063','#e6ddcb'] },
-      { f:'art-illustration/lovers-inside-pomegranate-illustration.jpg', t:'Lovers in the Pomegranate', themes:['Figure','Folk'], motifs:['Lovers','Botanical'], pal:['#8c1c2e','#c0186f','#c9a063'] },
-      { f:'art-illustration/purple-goddess-statue-painting.jpg', t:'Violet Goddess', themes:['Myth','Figure'], motifs:['Sculpture','Painting'], pal:['#5b4a9c','#45245e','#c9a063'] },
-      { f:'art-illustration/red-dancers-sun-poster.jpg', t:'Red Dancers', themes:['Figure','Folk'], motifs:['Poster','Sun'], pal:['#c02a23','#e0612f','#1a2150'] },
-      { f:'art-illustration/swimmer-blue-wave-illustration.jpg', t:'Into the Wave', themes:['Water','Figure'], motifs:['Sea','Illustration'], pal:['#1b3fc4','#2a55b8','#9aa7c4'] },
-      { f:'art-illustration/two-cheetahs-black-white-illustration.jpg', t:'Two Cheetahs', themes:['Myth'], motifs:['Animal','Drawing'], pal:['#1b1b1b','#a3958a','#e6ddcb'] },
-      { f:'art-illustration/ultramarine-fabric-relief-art.jpg', t:'Ultramarine Relief', themes:['Abstract','Sacred'], motifs:['Textile','Relief'], pal:['#1e2278','#2a3aa0','#5b4a9c'] },
-      { f:'art-illustration/woman-on-candle-flame-painting.jpg', t:'Woman of the Flame', themes:['Figure','Sacred'], motifs:['Painting','Fire'], pal:['#e0612f','#c02a23','#1a1030'] },
-      { f:'astrology-mystic/blue-painted-holy-cards.jpg', t:'Holy Cards in Blue', themes:['Sacred','Folk'], motifs:['Devotional','Collage'], pal:['#1e3a8c','#c9a063','#9aa7c4'] },
-      { f:'astrology-mystic/leo-goddess-lion-illustration.jpg', t:'Leo, the Goddess', themes:['Myth','Cosmos'], motifs:['Lion','Zodiac'], pal:['#c9a063','#b5832f','#2a2350'] },
-      { f:'astrology-mystic/pisces-fish-persian-miniature.jpg', t:'Pisces Miniature', themes:['Myth','Cosmos'], motifs:['Fish','Persian'], pal:['#1c5f63','#c9a063','#7b3a2e'] },
-      { f:'astrology-mystic/starry-blue-leopard-painting.jpg', t:'Starry Leopard', themes:['Myth','Cosmos'], motifs:['Animal','Stars'], pal:['#1e2278','#c9a063','#2a3358'] },
-      { f:'astrology-mystic/tarot-hand-crystal-ball.jpg', t:'The Crystal Ball', themes:['Sacred','Wonder'], motifs:['Tarot','Hand'], pal:['#2a3358','#c9a063','#9fc2cf'] },
-      { f:'astrology-mystic/tarot-hand-gold-stars.jpg', t:'Hand of Gold Stars', themes:['Sacred','Cosmos'], motifs:['Tarot','Stars'], pal:['#1a1030','#e3a637','#c9a063'] },
-      { f:'art-illustration/blue-black-minimalist-painting.jpg', t:'Blue & Black Minimal', themes:['Abstract'], motifs:['Painting','Minimal'], pal:['#1b2a6e','#0a0a1e','#9aa7c4'] },
-      { f:'art-illustration/blue-jazz-band-silhouettes.jpg', t:'The Jazz Band', themes:['Figure','Folk'], motifs:['Silhouette','Music'], pal:['#1e2278','#c9a063','#0a0a26'] },
-      { f:'art-illustration/boat-fingerprint-ripples-illustration.jpg', t:'Fingerprint Ripples', themes:['Abstract','Symbol'], motifs:['Illustration','Water'], pal:['#1c5f63','#c9a063','#1a2150'] },
-      { f:'art-illustration/colour-light-face-portrait.jpg', t:'Face in Colour-Light', themes:['Figure','Abstract'], motifs:['Portrait','Light'], pal:['#c0186f','#2438c4','#e3a637'] },
-      { f:'art-illustration/couple-kissing-in-water.jpg', t:'Lovers in Water', themes:['Figure','Water'], motifs:['Painting','Lovers'], pal:['#1b4f8c','#2f8f5e','#9fc2cf'] },
-      { f:'art-illustration/green-waterlily-painting.jpg', t:'Green Waterlilies', themes:['Nature','Water'], motifs:['Painting','Botanical'], pal:['#2f6b4f','#5b7a4a','#b0a86a'] },
-      { f:'art-illustration/iridescent-prism-disc.jpg', t:'Prism Disc', themes:['Abstract','Wonder'], motifs:['Iridescent','Geometry'], pal:['#7fb8c4','#c0186f','#e3a637'] },
-      { f:'art-illustration/mother-and-babies-painting.jpg', t:'Mother & Children', themes:['Figure'], motifs:['Painting','Family'], pal:['#7b3a2e','#c9a063','#2a3358'] },
-      { f:'art-illustration/mother-baby-red-painting.webp', t:'Mother & Child, in Red', themes:['Figure'], motifs:['Painting','Family'], pal:['#c02a23','#7b1f24','#e3a637'] },
-      { f:'art-illustration/mother-daughter-black-white.jpg', t:'Mother & Daughter', themes:['Figure'], motifs:['Drawing','Family'], pal:['#1b1b1b','#a3958a','#e6ddcb'] },
-      { f:'art-illustration/orange-arch-fountains-surreal.jpg', t:'Arch of Fountains', themes:['Abstract','Wonder'], motifs:['Surreal','Arch'], pal:['#e0612f','#e3a637','#1c5f63'] },
-      { f:'art-illustration/orange-seahorse-form.jpg', t:'Seahorse Form', themes:['Abstract','Nature'], motifs:['Form','Sea'], pal:['#e0612f','#c25a3a','#1a2150'] },
-      { f:'art-illustration/peacock-ornate-artwork.jpg', t:'The Peacock', themes:['Folk','Nature'], motifs:['Bird','Ornate'], pal:['#1c5f63','#2438c4','#c9a063'] },
-      { f:'art-illustration/pink-cloud-abstract-print.jpg', t:'Pink Cloud', themes:['Abstract','Cosmos'], motifs:['Print','Sky'], pal:['#e89bbf','#c0186f','#e6ddcb'] },
-      { f:'art-illustration/pink-floral-figure-illustration.jpg', t:'Floral Figure', themes:['Figure','Nature'], motifs:['Illustration','Botanical'], pal:['#e89bbf','#2f6b4f','#c9a063'] },
-      { f:'art-illustration/red-pyramid-abstract.jpg', t:'Red Pyramid', themes:['Abstract','Symbol'], motifs:['Geometry'], pal:['#c02a23','#6e1f2a','#e3a637'] },
-      { f:'interiors-architecture/blue-bath-forest-window.jpg', t:'Bath, Forest Window', themes:['Interior','Nature'], motifs:['Interior','Window'], pal:['#1b4f8c','#2f6b4f','#9fc2cf'] },
-      { f:'interiors-architecture/blue-night-lake-window.jpg', t:'Night Lake Window', themes:['Interior','Landscape'], motifs:['Interior','Night'], pal:['#14204e','#1b3fc4','#0a1030'] },
-      { f:'interiors-architecture/colorful-conservatory-interior-illustration.jpg', t:'The Conservatory', themes:['Interior','Nature'], motifs:['Illustration','Plants'], pal:['#2f6b4f','#e3a637','#c0186f'] },
-      { f:'interiors-architecture/curtain-shadows-sunlit-floor.jpg', t:'Curtain Shadows', themes:['Interior','Abstract'], motifs:['Light','Shadow'], pal:['#e6ddcb','#c9a063','#a3958a'] },
-      { f:'interiors-architecture/green-marble-kitchen-interior.jpg', t:'Green Marble Room', themes:['Interior'], motifs:['Interior','Marble'], pal:['#2f6b4f','#1c5f63','#bcd6cf'] },
-      { f:'interiors-architecture/moroccan-bedroom-brass-lanterns.jpg', t:'Moroccan Bedroom', themes:['Interior','Travel'], motifs:['Interior','Lanterns'], pal:['#b5832f','#7b3a2e','#c9a063'] },
-      { f:'interiors-architecture/sea-through-sheer-curtain.jpg', t:'Sea, Through Sheer', themes:['Interior','Water'], motifs:['Window','Sea'], pal:['#9fc2cf','#1b4f8c','#e6ddcb'] },
-      { f:'interiors-architecture/woman-armchair-art-studio.jpg', t:'The Studio Armchair', themes:['Interior','Figure'], motifs:['Interior','Studio'], pal:['#7b3a2e','#c9a063','#2a3358'] },
-      { f:'astrology-mystic/leo-lion-watercolor-clouds.jpg', t:'Leo in Watercolour', themes:['Cosmos','Myth'], motifs:['Lion','Zodiac'], pal:['#e3a637','#c25a3a','#9aa7c4'] },
-      { f:'astrology-mystic/moon-illusion-tarot-card.webp', t:'The Moon — Tarot', themes:['Sacred','Cosmos'], motifs:['Tarot','Moon'], pal:['#1e2278','#c9a063','#2a3358'] },
-      { f:'astrology-mystic/zodiac-buttons-black-coat.jpg', t:'Zodiac Buttons', themes:['Folk','Cosmos'], motifs:['Detail','Zodiac'], pal:['#0a0a1e','#c9a063','#b5832f'] },
-      { f:'astrology-mystic/tarot-star-card-back.jpg', t:'The Star — Card Back', themes:['Sacred','Cosmos'], motifs:['Tarot','Stars'], pal:['#14204e','#e3a637','#1b3fc4'] },
-      { f:'nature-scenery/adobe-desert-village.jpg', t:'Adobe Village', themes:['Landscape','Travel'], motifs:['Desert','Architecture'], pal:['#c9a063','#7b3a2e','#e6ddcb'] },
-      { f:'nature-scenery/agave-garden.jpg', t:'Agave Garden', themes:['Nature'], motifs:['Botanical','Desert'], pal:['#5b7a4a','#2f6b4f','#bcd6cf'] },
-      { f:'nature-scenery/blue-sea-horizon-light.jpg', t:'Sea, Horizon Light', themes:['Water','Landscape'], motifs:['Sea','Light'], pal:['#1b4f8c','#9fc2cf','#e6ddcb'] },
-      { f:'nature-scenery/city-skyline-dusk.jpg', t:'Skyline at Dusk', themes:['Landscape'], motifs:['City','Dusk'], pal:['#2a3358','#e0612f','#c9a063'] },
-      { f:'nature-scenery/desert-cacti-storm.jpg', t:'Cacti in the Storm', themes:['Landscape','Nature'], motifs:['Desert','Sky'], pal:['#2f4a3a','#7b6a4a','#3a4a4a'] },
-      { f:'nature-scenery/desert-dune-sunset.jpg', t:'Dune at Sunset', themes:['Landscape'], motifs:['Desert','Sun'], pal:['#e0612f','#e3a637','#7b3a2e'] },
-      { f:'nature-scenery/desert-palms-red-wall.jpg', t:'Palms, Red Wall', themes:['Travel','Nature'], motifs:['Palm','Architecture'], pal:['#c02a23','#2f6b4f','#e3a637'] },
-      { f:'nature-scenery/desert-rocky-coast.jpg', t:'Rocky Coast', themes:['Landscape','Water'], motifs:['Sea','Rock'], pal:['#1c5f63','#a3958a','#9fc2cf'] },
-      { f:'nature-scenery/figure-in-tropical-foliage.jpg', t:'Figure in Foliage', themes:['Figure','Nature'], motifs:['Jungle','Figure'], pal:['#2f4a3a','#5b7a4a','#c9a063'] },
-      { f:'nature-scenery/figure-red-rock-landscape.jpg', t:'Figure, Red Rock', themes:['Figure','Landscape'], motifs:['Desert','Figure'], pal:['#c25a3a','#e0612f','#7b3a2e'] },
-      { f:'nature-scenery/garden-stone-archway.jpg', t:'Stone Archway', themes:['Landscape','Travel'], motifs:['Garden','Arch'], pal:['#a3958a','#5b7a4a','#e6ddcb'] },
-      { f:'nature-scenery/green-forest-light.jpg', t:'Forest Light', themes:['Nature'], motifs:['Forest','Light'], pal:['#2f6b4f','#5b7a4a','#b0a86a'] },
-      { f:'nature-scenery/green-misty-mountains.jpg', t:'Misty Mountains', themes:['Landscape','Nature'], motifs:['Mountain','Mist'], pal:['#2f4a3a','#9aa7a0','#3a4a4a'] },
-      { f:'nature-scenery/green-misty-river.jpg', t:'Misty River', themes:['Water','Nature'], motifs:['River','Mist'], pal:['#2f6b4f','#9aa7a0','#bcd6cf'] },
-      { f:'nature-scenery/leaf-waterdrops.jpg', t:'Leaf & Waterdrops', themes:['Nature'], motifs:['Botanical','Water'], pal:['#2f6b4f','#5b7a4a','#9fc2cf'] },
-      { f:'nature-scenery/leopard-spotted-orchid.jpg', t:'Spotted Orchid', themes:['Nature'], motifs:['Botanical','Flower'], pal:['#c0186f','#e89bbf','#c9a063'] },
-      { f:'nature-scenery/lone-tree-on-hill.jpg', t:'Lone Tree', themes:['Landscape'], motifs:['Tree','Hill'], pal:['#5b7a4a','#b0a86a','#e6ddcb'] },
-      { f:'nature-scenery/minimal-sea-sun.jpg', t:'Sea & Sun, Minimal', themes:['Water','Cosmos'], motifs:['Sea','Sun'], pal:['#e3a637','#1b4f8c','#e6ddcb'] },
-      { f:'nature-scenery/moody-night-sea.jpg', t:'Moody Night Sea', themes:['Water','Cosmos'], motifs:['Sea','Night'], pal:['#14204e','#1b3fc4','#0a1030'] },
-      { f:'nature-scenery/moon-over-dark-sea.jpg', t:'Moon over Dark Sea', themes:['Cosmos','Water'], motifs:['Moon','Sea'], pal:['#1a2150','#e3a637','#0a0e2c'] },
-      { f:'nature-scenery/orange-sky-over-sea.jpg', t:'Orange Sky, Sea', themes:['Cosmos','Water'], motifs:['Sky','Sea'], pal:['#e0612f','#e3a637','#1b4f8c'] },
-      { f:'nature-scenery/orange-storm-cloud-house.jpg', t:'Storm over the House', themes:['Landscape','Cosmos'], motifs:['Storm','Sky'], pal:['#e0612f','#7b3a2e','#2a3358'] },
-      { f:'nature-scenery/palms-starry-sky.jpg', t:'Palms & Stars', themes:['Cosmos','Travel'], motifs:['Palm','Stars'], pal:['#14204e','#2f6b4f','#e3a637'] },
-      { f:'nature-scenery/pines-by-sea-cove.jpg', t:'Pines by the Cove', themes:['Landscape','Water'], motifs:['Tree','Sea'], pal:['#2f4a3a','#1c5f63','#9fc2cf'] },
-      { f:'nature-scenery/purple-lit-forest.jpg', t:'Violet Forest', themes:['Nature','Wonder'], motifs:['Forest','Light'], pal:['#5b4a9c','#45245e','#2f4a3a'] },
-      { f:'nature-scenery/red-butterfly-pink.jpg', t:'Red Butterfly', themes:['Nature'], motifs:['Butterfly'], pal:['#c02a23','#e89bbf','#c25a3a'] },
-      { f:'nature-scenery/sea-and-clouds-sailboat.jpg', t:'Sailboat & Clouds', themes:['Water','Landscape'], motifs:['Sea','Sail'], pal:['#1b4f8c','#9fc2cf','#e6ddcb'] },
-      { f:'nature-scenery/tree-lined-path.jpg', t:'Tree-Lined Path', themes:['Landscape','Nature'], motifs:['Path','Tree'], pal:['#5b7a4a','#2f6b4f','#b0a86a'] },
-      { f:'nature-scenery/tropical-garden-palms.jpg', t:'Tropical Palms', themes:['Nature','Travel'], motifs:['Palm','Jungle'], pal:['#2f6b4f','#5b7a4a','#1c5f63'] },
-      { f:'nature-scenery/white-flowers-garden.jpg', t:'White Flowers', themes:['Nature'], motifs:['Botanical','Flower'], pal:['#e6ddcb','#5b7a4a','#bcd6cf'] },
-    ];
-    const STORIES = [
-      { cat:'Culture', title:'Beauty Beyond the Surface', dek:'Stories and objects that inspire a life rich in meaning — an opening meditation for the new issue.', author:'Derya Dilara', read:'8 min', img:'woman-lantern-golden-willow.jpg', hero:true },
-      { cat:'Culture', title:'Creative Minds', dek:'Interviews, essays and insights from the world\u2019s most original voices.', author:'Derya Dilara', read:'9 min', img:'starry-haired-woman-painting.jpg' },
-      { cat:'Art', title:'Heirloom Pieces', dek:'Timeless treasures to wear, to collect, and to pass on.', author:'The Atelier', read:'6 min', img:'woman-gold-sun-stars-collage.jpg' },
-      { cat:'Living', title:'Spaces to Dream', dek:'Homes, objects and rituals that transform the everyday.', author:'Derya Dilara', read:'7 min', img:'monet-style-willow-pond.jpg' },
-      { cat:'Travel', title:'Wander Deeply', dek:'Journeys that awaken curiosity and leave a lasting impression.', author:'Field Notes', read:'11 min', img:'moonrise-white-sands-yucca.webp' },
-      { cat:'Beauty', title:'The Slow Ritual', dek:'On adornment as devotion — beauty practised as a form of attention.', author:'Derya Dilara', read:'5 min', img:'crescent-moon-pink-clouds.jpg' },
-      { cat:'Fashion', title:'Drape & Memory', dek:'What we wear and why it stays with us — cloth as a keeper of time.', author:'Derya Dilara', read:'7 min', img:'woman-sitting-olive-tree.jpg' },
-      { cat:'Culture', title:'The Library', dek:'A digital sanctuary for depth and beauty, and the rooms that hold our reading.', author:'Derya Dilara', read:'10 min', img:'snowy-street-lantern-night.jpg' },
-      { cat:'Art', title:'On Symbol', dek:'The eye, the moon, the horse — reading the old language of images.', author:'Derya Dilara', read:'6 min', img:'embroidered-eye-crescent-moon.jpg' },
-      { cat:'Beauty', title:'The Painted Face', dek:'On portraiture and presence — what a face keeps and what it gives away.', author:'Derya Dilara', read:'6 min', img:'magazine-pages/artist-cover-blonde-portrait.jpg' },
-      { cat:'Culture', title:'The Blue Hour', dek:'Holograms, icons and the sacred image in a screen-lit age.', author:'Derya Dilara', read:'8 min', img:'magazine-pages/blue-buddha-hologram-page.jpg' },
-      { cat:'Travel', title:'Under a Vogue Sky', dek:'Notes from the road, where fashion meets the far horizon.', author:'Field Notes', read:'9 min', img:'magazine-pages/vintage-vogue-sky-cover.jpg' },
-      { cat:'Fashion', title:'The Leopard Issue', dek:'Pattern as armour — on print, power and the animal we carry.', author:'The Atelier', read:'7 min', img:'magazine-pages/sagara-leopard-cover.png' },
-      { cat:'Living', title:'Rooms of One’s Own', dek:'Interiors that hold a practice — light, marble, water and quiet.', author:'Derya Dilara', read:'8 min', img:'interiors-architecture/woman-armchair-art-studio.jpg' },
-      { cat:'Art', title:'The Peacock & the Eye', dek:'Ornament as devotion in the old decorative traditions.', author:'Derya Dilara', read:'6 min', img:'art-illustration/peacock-ornate-artwork.jpg' },
-    ];
-    A.forEach(e => e.kind = 'images');
-    STORIES.forEach((s,i) => A.push({ f:s.img, t:s.title, themes:[s.cat], motifs:['Article'], pal:[], kind:'articles', dek:s.dek, articleURL:'/magazine/article.html?id='+i }));
-    A.forEach((e,i)=> e.id = 'DD-' + String(i+1).padStart(3,'0'));
-    const dims = {}; // filled as images load
+const requestedCard=new URLSearchParams(location.search).get('card');
+if(requestedCard!==null){const card=tarotDeck.find(c=>String(c.number)===requestedCard);if(card){selectTarot(card);requestAnimationFrame(()=>showCard());}}
+})();
+</script></body></html>
 
-    let kind = 'all';
-    const themes = [...new Set(A.flatMap(e=>e.themes))].sort();
-    let view='grid', q='', theme=null, sort='id';
-    const sel = new Set();
-
-    const stage = document.getElementById('stage');
-    const esc = s => (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
-
-    function filtered(){
-      let r = A.filter(e=>{
-        // Temporarily hide these article previews while preserving their source entries.
-        if (e.kind === 'articles' && ['The Painted Face', 'The Leopard Issue', 'Rooms of One’s Own'].includes(e.t)) return false;
-        if (kind !== 'all' && e.kind !== kind) return false;
-        if (theme && !e.themes.includes(theme)) return false;
-        if (q){ const hay=(e.t+' '+e.themes.join(' ')+' '+e.motifs.join(' ')+' '+(e.dek||'')+' '+e.id).toLowerCase(); if(!hay.includes(q)) return false; }
-        return true;
-      });
-      r.sort((a,b)=> sort==='title' ? a.t.localeCompare(b.t) : sort==='theme' ? a.themes[0].localeCompare(b.themes[0])||a.t.localeCompare(b.t) : a.id.localeCompare(b.id));
-      return r;
-    }
-
-    function palDots(pal){ return `<span class="pal">${pal.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`; }
-
-    function render(){
-      const r = filtered();
-      document.getElementById('count').textContent = r.length + ' item' + (r.length===1?'':'s') + (theme||q?' · filtered':'');
-      stage.className = view;
-      if (!r.length){ stage.className=''; stage.innerHTML = '<div class="empty">No items match — try another filter.</div>'; return; }
-      if (view==='grid'){
-        stage.innerHTML = r.map(e=>`
-          <div class="card ${e.kind === 'articles' ? 'article-preview' : ''} ${sel.has(e.id)?'sel':''}" data-id="${e.id}">
-            <div class="thumb">
-              <img src="${DIR}${e.f}" alt="" data-id="${e.id}" />
-              <span class="id">${e.kind === 'articles' ? 'Article' : e.id}</span>
-              <button class="pick" data-pick="${e.id}">${sel.has(e.id)?'✓':'+'}</button>
-            </div>
-            <div class="cap">
-              <div class="ttl">${esc(e.t)}</div>
-              <div class="tags">${e.themes.concat(e.motifs).slice(0,3).join(' · ')} ${palDots(e.pal)}</div>
-            </div>
-          </div>`).join('');
-      } else {
-        stage.innerHTML = `<table><thead><tr>
-            <th></th><th>Plate</th><th>Title</th><th>Theme</th><th>Motifs</th><th>Palette</th><th>Dimensions</th>
-          </tr></thead><tbody>${r.map(e=>`
-          <tr class="${e.kind === 'articles' ? 'article-preview' : ''} ${sel.has(e.id)?'sel':''}" data-id="${e.id}">
-            <td class="tn"><img src="${DIR}${e.f}" alt="" data-id="${e.id}" /></td>
-            <td class="idc">${e.id}</td>
-            <td class="ttlc">${esc(e.t)}</td>
-            <td class="metac">${e.themes.join(', ')}</td>
-            <td class="metac">${e.motifs.join(', ')}</td>
-            <td>${palDots(e.pal)}</td>
-            <td class="dim" data-dim="${e.id}">${dims[e.id]||'—'}</td>
-          </tr>`).join('')}</tbody></table>`;
-      }
-      // wire
-      stage.querySelectorAll('[data-id]').forEach(n=>{});
-      stage.querySelectorAll('.card:not(.article-preview), tbody tr:not(.article-preview)').forEach(n=>{
-        n.addEventListener('click', ev=>{ if (ev.target.closest('[data-pick]')) return; openDetail(n.dataset.id); });
-      });
-      stage.querySelectorAll('[data-pick]').forEach(b=> b.addEventListener('click', ev=>{ ev.stopPropagation(); toggle(b.dataset.pick); }));
-      stage.querySelectorAll('img[data-id]').forEach(img=>{
-        if (img.complete && img.naturalWidth) recordDim(img);
-        else img.addEventListener('load', ()=>recordDim(img));
-      });
-    }
-
-    function recordDim(img){
-      const id = img.dataset.id, e = A.find(x=>x.id===id);
-      const w = img.naturalWidth, h = img.naturalHeight;
-      const orient = w>h ? 'Landscape' : h>w ? 'Portrait' : 'Square';
-      dims[id] = `${w}×${h} · ${orient}`;
-      e._w=w; e._h=h; e._orient=orient;
-      document.querySelectorAll(`[data-dim="${id}"]`).forEach(td=> td.textContent = dims[id]);
-    }
-
-    function toggle(id){
-      if (sel.has(id)) sel.delete(id); else sel.add(id);
-      render(); renderCompose();
-    }
-    function renderCompose(){
-      const bar = document.getElementById('compose');
-      bar.classList.toggle('on', sel.size>0);
-      document.getElementById('composeN').textContent = sel.size + ' selected';
-      document.getElementById('composeThumbs').innerHTML = [...sel].slice(0,6).map(id=>{ const e=A.find(x=>x.id===id); return `<img src="${DIR}${e.f}" alt=""/>`; }).join('');
-    }
-
-    function openDetail(id){
-      const e = A.find(x=>x.id===id); if(!e) return;
-      if (e.kind === 'articles') return;
-      const d = document.getElementById('drawer');
-      const dimText = dims[id] || 'measuring…';
-      d.innerHTML = `
-        <button class="x" id="dx">✕</button>
-        <img class="dimg" src="${DIR}${e.f}" alt="" />
-        <div class="dbody">
-          <div class="did">${e.id}</div>
-          <h2>${esc(e.t)}</h2>
-          <div class="meta-grid">
-            <div class="k">Theme</div><div class="v"><div class="tagpills">${e.themes.map(t=>`<span>${t}</span>`).join('')}</div></div>
-            <div class="k">Motifs</div><div class="v"><div class="tagpills">${e.motifs.map(t=>`<span>${t}</span>`).join('')}</div></div>
-            <div class="k">Palette</div><div class="v"><div class="palrow">${e.pal.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div></div>
-            <div class="k">Dimensions</div><div class="v" data-dim="${e.id}">${dimText}</div>
-            <div class="k">File</div><div class="v" style="word-break:break-all">${e.f}</div>
-          </div>
-          <div class="dactions">
-            <button class="btn gold" id="dadd">${sel.has(id)?'✓ In issue':'+ Add to issue'}</button>
-            <button class="btn ghost">Open full</button>
-          </div>
-        </div>`;
-      d.classList.add('on');
-      d.querySelector('#dx').onclick = ()=> d.classList.remove('on');
-      d.querySelector('#dadd').onclick = ()=>{ toggle(id); openDetail(id); };
-      const img = d.querySelector('.dimg');
-      if (!img.complete) { img.dataset.id = id; img.addEventListener('load', ()=>recordDim(img)); }
-    }
-    document.addEventListener('keydown', e=>{ if(e.key==='Escape') document.getElementById('drawer').classList.remove('on'); });
-
-    // controls
-    document.getElementById('q').addEventListener('input', e=>{ q=e.target.value.trim().toLowerCase(); render(); });
-    document.getElementById('sort').addEventListener('change', e=>{ sort=e.target.value; render(); });
-    document.getElementById('viewseg').querySelectorAll('button').forEach(b=> b.onclick=()=>{ view=b.dataset.v; document.querySelectorAll('#viewseg button').forEach(x=>x.classList.toggle('on',x===b)); render(); });
-    document.getElementById('composeClear').onclick = ()=>{ sel.clear(); render(); renderCompose(); };
-    document.getElementById('composeGo').onclick = ()=>{ const bar=document.getElementById('compose'); const go=document.getElementById('composeGo'); go.textContent='Issue composed ✦'; setTimeout(()=>go.textContent='Compose issue →',1400); };
-
-    const tc = document.getElementById('themechips');
-    tc.innerHTML = `<button class="chip on" data-t="">All</button>` + themes.map(t=>`<button class="chip" data-t="${t}">${t}</button>`).join('');
-    tc.querySelectorAll('.chip').forEach(c=> c.onclick=()=>{ theme=c.dataset.t||null; tc.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c)); render(); });
-
-    document.querySelectorAll('[data-kind]').forEach(button => {
-      const active = button.dataset.kind === kind;
-      button.classList.toggle('on', active); button.setAttribute('aria-pressed', String(active));
-      button.addEventListener('click', () => {
-        kind = button.dataset.kind;
-        document.querySelectorAll('[data-kind]').forEach(b => { const on = b === button; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-        render();
-      });
-    });
-    render();
-  </script>
-</body>
-</html>
