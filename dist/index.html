@@ -27,7 +27,7 @@
 
 .controls{margin:18px 0 10px;flex-wrap:wrap}
 
-@font-face{font-family:Marzo;src:url('Marzo-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:Marzo;src:url('/assets/fonts/Marzo-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:block}
 header a{font-family:Marzo,sans-serif;font-size:26px;font-weight:400;letter-spacing:.25em;color:#d6b776}
 .card-brand{font-family:Marzo,sans-serif}
 #tarot-card{position:absolute;left:50%;right:auto;bottom:auto;margin:0;transform:translateX(-50%);z-index:30}
@@ -69,9 +69,47 @@ main { display:flex; flex-direction:column; padding-block:12px }
 #caption{color:#ffe3a0;font:16px/1.4 Georgia,serif;padding:10px 0;max-width:min(82vw,46.67dvh,493px)}
 #retry[hidden]{display:none}
 @media(max-height:550px){#tarot-card .card-turn{width:36dvh;height:54dvh}}
-</style></head><body><header><a href="/">MECMÛA</a></header><main><label class="picker">Guidance
+
+body{background:radial-gradient(ellipse at 50% 46%,#184995 0%,#0a3079 44%,#051a50 100%) fixed;color:#f9eed4}
+header{height:86px}
+header a{display:block;line-height:0}
+header img{display:block;width:215px;filter:brightness(1.65) saturate(.86)}
+main{display:block;padding-top:18px}
+.guidance-title{margin-bottom:14px;color:#ffdd97}
+.guidance .category{color:#ffedce;border-color:#e3bd767a}
+.guidance .category.selected{background:#f1d498;border-color:#f1d498;color:#09235d}
+.controls{margin:18px 0 0}
+.instrument{width:min(100%,max(330px,100svh - 300px));margin:auto}
+#collection{display:block;scroll-margin-top:26px}
+#reading,#tarot-card::backdrop,#reading::backdrop{background:#061d50ed}
+#tarot-card{display:none}
+#tarot-card[open]{display:flex;flex-direction:column;align-items:center;gap:12px}
+#tarot-card .card-turn{flex:none;width:min(44svh,460px,78vw);height:min(66svh,690px,117vw)}
+#caption{position:static;padding:0;margin:0;max-width:min(88vw,460px);color:#fbe7b9;font-size:15px}
+#tarot-card .close-card{top:-36px;background:transparent}
+#tarot-card.scroll-card .card-back img{clip-path:inset(4% 8% 5% round 2%)}
+@media(max-width:600px){
+ header{height:67px}header img{width:175px}
+ .guidance{max-width:385px}.guidance .category{padding:8px 9px}
+ .controls{gap:10px}.controls .open-collection{flex-basis:100%;border:none}
+ #collection{margin-top:32px}
+}
+
+#tarot-card .card-back.has-scroll::before,#tarot-card .card-back.has-scroll::after{content:"";position:absolute;left:4%;right:4%;height:6%;z-index:2;border-radius:2% / 45%;background:linear-gradient(90deg,#935717,transparent 3%,transparent 96%,#9c5a16),linear-gradient(#ba7631,#ffedb8 30%,#f5d396 52%,#c08942 83%,#754114);box-shadow:0 4px 7px #401e014d}
+#tarot-card .card-back.has-scroll::before{top:2.5%}
+#tarot-card .card-back.has-scroll::after{bottom:2.5%}
+#tarot-card .card-back.has-scroll:has(img[src*="00-scroll"])::before{top:6%}
+#tarot-card .card-back.has-scroll:has(img[src*="00-scroll"])::after{bottom:6%}
+#tarot-card.scroll-card .card-back img[src*="00-scroll"]{clip-path:inset(7% 10% round 2%)}
+.guidance{max-width:690px}
+.controls{margin-bottom:14px}
+#tarot-card::backdrop{background:#061d50}
+header img{filter:brightness(1.5) drop-shadow(0 0 .5px #ffc968)}
+@media(max-width:600px){.guidance{max-width:375px}}
+#tarot-card .card-back.has-scroll:not(:has(img.ready))::before,#tarot-card .card-back.has-scroll:not(:has(img.ready))::after{display:none}
+</style></head><body><header><a href="/"><img src="/assets/brand/mecmua-wordmark.png" alt="Mecmûa"></a></header><main><p class="guidance-title">Choose your guidance</p><nav class="guidance" aria-label="Guidance categories"><button class="category" data-category="all" aria-pressed="false">All</button><button class="category selected" data-category="tarot" aria-pressed="true">Tarot</button><button class="category" data-category="numerology" aria-pressed="false">Numerology</button><button class="category" data-category="quotes" aria-pressed="false">Quotes</button><button class="category" data-category="crystals" aria-pressed="false">Crystals</button><button class="category" data-category="scent" aria-pressed="false">Scent</button><button class="category" data-category="colours" aria-pressed="false">Colours</button><button class="category" data-category="cities" aria-pressed="false">Cities</button><button class="category" data-category="artists" aria-pressed="false">Artists</button><button class="category" data-category="runes" aria-pressed="false">Runes</button><button class="category" data-category="names" aria-pressed="false">Names of Allah</button></nav><label class="picker" hidden>Guidance
 <select id="guidance"><option value="tarot">Tarot</option><option value="quotes">Quotes</option><option value="runes">Runes</option><option value="names">Names of Allah</option><option value="numerology">Numerology</option><option value="crystals">Crystals</option><option value="scent">Scent</option><option value="colours">Colours</option><option value="cities">Cities</option><option value="artists">Artists</option><option value="all">All</option></select></label>
-<div class="controls"><button id="spin">Spin the wheel</button><button id="mute" aria-pressed="false">Sound on</button></div><div class="instrument" id="instrument"><img class="layer" src="wheel.png" alt="Carved wooden wheel with a lapis and green gemstone world and gold centre"><div class="world" id="world"><img src="wheel.png" alt="" draggable="false"></div><div class="hub"><img src="wheel.png" alt=""></div><button class="centre-button" id="centre" aria-label="Spin the wheel"></button><div class="clicker" id="clicker" aria-hidden="true"><img src="leather-clicker.png" alt=""></div></div><p id="state" role="status" aria-live="polite">Ready</p><section id="collection" class="collection"><h2>The tarot collection</h2><p>Choose a card to see its artwork and scroll.</p><div id="card-grid" class="card-grid"></div></section></main><dialog id="reading" aria-labelledby="kind"><h2 id="kind"></h2><div id="symbol"></div><strong id="name"></strong><p id="words"></p><p id="credit"></p><form method="dialog"><button>Close</button></form></dialog><dialog id="tarot-card" aria-label="0 · The Beginning"><button type="button" class="close-card" aria-label="Close card">×</button><div class="card-turn" role="button" tabindex="0" aria-label="Flip card to read its message" aria-pressed="false"><div class="card-faces"><img class="card-front" alt=""><section class="card-back" inert aria-hidden="true"><span class="card-number">0</span><h2>The Beginning</h2><p>You do not need to see the whole path to take the first step.</p><p>Meet what is opening with curiosity. Let yourself begin before you have every answer.</p><p class="reflection">What small step feels alive to you?</p><span class="card-brand">MECMÛA</span></section></div></div><div id="caption" aria-live="polite"></div><button id="retry" hidden>Retry image</button></dialog><script>
+<div class="controls"><button id="spin">Spin the wheel</button><button id="mute" aria-pressed="false">Sound on</button><a href="/#collection" class="open-collection">See all 22 cards</a></div><div class="instrument" id="instrument"><img class="layer" src="wheel.png" alt="Carved wooden wheel with a lapis and green gemstone world and gold centre"><div class="world" id="world"><img src="wheel.png" alt="" draggable="false"></div><div class="hub"><img src="wheel.png" alt=""></div><button class="centre-button" id="centre" aria-label="Spin the wheel"></button><div class="clicker" id="clicker" aria-hidden="true"><img src="leather-clicker.png" alt=""></div></div><p id="state" role="status" aria-live="polite">Ready</p><section id="collection" class="collection"><h2>The tarot collection</h2><p>Choose a card to see its artwork and scroll.</p><div id="card-grid" class="card-grid"></div></section></main><dialog id="reading" aria-labelledby="kind"><h2 id="kind"></h2><div id="symbol"></div><strong id="name"></strong><p id="words"></p><p id="credit"></p><form method="dialog"><button>Close</button></form></dialog><dialog id="tarot-card" aria-label="0 · The Beginning"><button type="button" class="close-card" aria-label="Close card">×</button><div class="card-turn" role="button" tabindex="0" aria-label="Flip card to read its message" aria-pressed="false"><div class="card-faces"><img class="card-front" alt=""><section class="card-back" inert aria-hidden="true"><span class="card-number">0</span><h2>The Beginning</h2><p>You do not need to see the whole path to take the first step.</p><p>Meet what is opening with curiosity. Let yourself begin before you have every answer.</p><p class="reflection">What small step feels alive to you?</p><span class="card-brand">MECMÛA</span></section></div></div><div id="caption" aria-live="polite"></div><button id="retry" hidden>Retry image</button></dialog><script>
 (()=>{'use strict';const world=document.getElementById('world'),instrument=document.getElementById('instrument'),clicker=document.getElementById('clicker'),spin=document.getElementById('spin'),centre=document.getElementById('centre'),mute=document.getElementById('mute'),state=document.getElementById('state');let angle=0,running=false,frame=0,muted=false,context,buffer,drag=null,lastTick=-1,lastVoice=0,spinBuffer,source,spinGain,loading;
 const NAMES = [
       ['Ar-Raḥmān','الرحمن','The Most Merciful'],['Ar-Raḥīm','الرحيم','The Bestower of Mercy'],['Al-Malik','الملك','The Sovereign'],['Al-Quddūs','القدوس','The Most Holy'],['As-Salām','السلام','The Source of Peace'],['Al-Muʾmin','المؤمن','The Giver of Security'],['Al-Muhaymin','المهيمن','The Guardian'],['Al-ʿAzīz','العزيز','The Almighty'],['Al-Jabbār','الجبار','The Compeller'],['Al-Mutakabbir','المتكبر','The Supreme in Greatness'],
@@ -197,7 +235,16 @@ for(const [key,lines] of Object.entries(additions)){
  });
 }
 const picker=document.getElementById('guidance'), reading=document.getElementById('reading');
-function lockCategories(locked){picker.disabled=locked}
+const choices=document.querySelectorAll('.guidance button');
+for(const button of choices) button.onclick=()=>{
+ picker.value=button.dataset.category;
+ picker.onchange();
+ for(const choice of choices){
+  choice.classList.toggle('selected',choice===button);
+  choice.setAttribute('aria-pressed',String(choice===button));
+ }
+};
+function lockCategories(locked){picker.disabled=locked;for(const choice of choices)choice.disabled=locked}
 picker.onchange=()=>{cardDialog.close();state.textContent='Ready'};
 function revealReading(category){
  const deck=decks[category];
@@ -234,7 +281,7 @@ function describeFace(){
   retry.hidden=!failed;
   caption.textContent=cardFront.alt+' · '+(failed?'Image unavailable':!image.complete?'Loading…':back?'Tap for artwork':'Tap for scroll');
  };
- image.onload=image.onerror=()=>{if(back===cardDialog.classList.contains('flipped'))update()};
+ image.onload=image.onerror=()=>{image.classList.toggle("ready",Boolean(image.naturalWidth));if(back===cardDialog.classList.contains('flipped'))update()};
  retry.onclick=()=>{image.src=image.src.split('?')[0]+'?retry='+Date.now();update()};
  update();
 }
@@ -248,7 +295,7 @@ function selectTarot(card){setFlip(false);const hasScroll=Boolean(card.scroll);c
  next.src=card.src;
  cardFront.replaceWith(next);
  cardFront=next;
- cardFront.alt=card.number+" · "+card.title;cardDialog.setAttribute("aria-label",cardFront.alt);cardBack.classList.toggle("has-scroll",hasScroll);if(hasScroll){const image=document.createElement("img");image.src=card.scroll;image.alt=card.message;cardBack.replaceChildren(image);return;}cardBack.innerHTML="<span class=card-number>"+card.number+"</span><h2>"+card.title+"</h2><p>Scroll coming soon.</p><span class=card-brand>MECMÛA</span>";}
+ cardFront.alt=card.number+" · "+card.title;cardDialog.setAttribute("aria-label",cardFront.alt);cardBack.classList.toggle("has-scroll",hasScroll);if(hasScroll){const image=document.createElement("img");image.onload=()=>image.classList.add('ready');image.src=card.scroll;image.alt=card.message;cardBack.replaceChildren(image);return;}cardBack.innerHTML="<span class=card-number>"+card.number+"</span><h2>"+card.title+"</h2><p>Scroll coming soon.</p><span class=card-brand>MECMÛA</span>";}
 
 const grid=document.getElementById('card-grid');
 for(const card of tarotDeck){
@@ -263,7 +310,6 @@ for(const card of tarotDeck){
     if(running)return;
     if(cardDialog.open)cardDialog.close();
     selectTarot(card);
-    instrument.scrollIntoView({behavior:'instant',block:'center'});
     showCard();
   });
   grid.append(tile);
