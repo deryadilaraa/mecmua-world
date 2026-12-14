@@ -108,9 +108,31 @@ main{display:block;padding-top:18px}
 header img{filter:brightness(1.5) drop-shadow(0 0 .5px #ffc968)}
 @media(max-width:600px){.guidance{max-width:375px}}
 #tarot-card .card-back.has-scroll:not(:has(img.ready))::before,#tarot-card .card-back.has-scroll:not(:has(img.ready))::after{display:none}
-</style></head><body><header><a href="/"><img src="/assets/brand/mecmua-wordmark.png" alt="Mecmûa"></a></header><main><p class="guidance-title">Choose your guidance</p><nav class="guidance" aria-label="Guidance categories"><button class="category" data-category="all" aria-pressed="false">All</button><button class="category selected" data-category="tarot" aria-pressed="true">Tarot</button><button class="category" data-category="numerology" aria-pressed="false">Numerology</button><button class="category" data-category="quotes" aria-pressed="false">Quotes</button><button class="category" data-category="crystals" aria-pressed="false">Crystals</button><button class="category" data-category="scent" aria-pressed="false">Scent</button><button class="category" data-category="colours" aria-pressed="false">Colours</button><button class="category" data-category="cities" aria-pressed="false">Cities</button><button class="category" data-category="artists" aria-pressed="false">Artists</button><button class="category" data-category="runes" aria-pressed="false">Runes</button><button class="category" data-category="names" aria-pressed="false">Names of Allah</button></nav><label class="picker" hidden>Guidance
-<select id="guidance"><option value="tarot">Tarot</option><option value="quotes">Quotes</option><option value="runes">Runes</option><option value="names">Names of Allah</option><option value="numerology">Numerology</option><option value="crystals">Crystals</option><option value="scent">Scent</option><option value="colours">Colours</option><option value="cities">Cities</option><option value="artists">Artists</option><option value="all">All</option></select></label>
-<div class="controls"><button id="spin">Spin the wheel</button><button id="mute" aria-pressed="false">Sound on</button><a href="/#collection" class="open-collection">See all 22 cards</a></div><div class="instrument" id="instrument"><img class="layer" src="wheel.png" alt="Carved wooden wheel with a lapis and green gemstone world and gold centre"><div class="world" id="world"><img src="wheel.png" alt="" draggable="false"></div><div class="hub"><img src="wheel.png" alt=""></div><button class="centre-button" id="centre" aria-label="Spin the wheel"></button><div class="clicker" id="clicker" aria-hidden="true"><img src="leather-clicker.png" alt=""></div></div><p id="state" role="status" aria-live="polite">Ready</p><section id="collection" class="collection"><h2>The tarot collection</h2><p>Choose a card to see its artwork and scroll.</p><div id="card-grid" class="card-grid"></div></section></main><dialog id="reading" aria-labelledby="kind"><h2 id="kind"></h2><div id="symbol"></div><strong id="name"></strong><p id="words"></p><p id="credit"></p><form method="dialog"><button>Close</button></form></dialog><dialog id="tarot-card" aria-label="0 · The Beginning"><button type="button" class="close-card" aria-label="Close card">×</button><div class="card-turn" role="button" tabindex="0" aria-label="Flip card to read its message" aria-pressed="false"><div class="card-faces"><img class="card-front" alt=""><section class="card-back" inert aria-hidden="true"><span class="card-number">0</span><h2>The Beginning</h2><p>You do not need to see the whole path to take the first step.</p><p>Meet what is opening with curiosity. Let yourself begin before you have every answer.</p><p class="reflection">What small step feels alive to you?</p><span class="card-brand">MECMÛA</span></section></div></div><div id="caption" aria-live="polite"></div><button id="retry" hidden>Retry image</button></dialog><script>
+
+#rune{border:none;background:transparent;color:#ecd19b;padding:0;overflow:visible;text-align:center}
+#rune::backdrop{background:#0a0f27ed}
+#rune form{text-align:right}
+#rune form button{font:23px Georgia;color:#edd49e;border:none;padding:5px;background:none}
+#turn-rune{display:block;position:relative;width:min(78vw,46svh,355px);aspect-ratio:2/3;background:none;border:none;padding:0;perspective:1100px;letter-spacing:normal;text-transform:none;font:normal clamp(17px,2.7svh,24px)/1.45 Georgia,serif;color:#ffe6b7}
+.runeface{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;border:1px solid #caa76a;border-radius:16px;box-shadow:inset 0 0 0 7px #0d1430,inset 0 0 0 8px #997746;background:radial-gradient(ellipse,#25376b,#101836 70%);backface-visibility:hidden;transition:transform .55s ease;padding:8%}
+.runeface small,#rune-hint{font:11px/1.6 monospace;letter-spacing:.17em;text-transform:uppercase;color:#ebce95}
+.runeface strong{font-weight:normal;font-size:1.3em;letter-spacing:.08em}
+.seal{display:grid;place-items:center;width:85%;aspect-ratio:1;border:1px solid #c59e61;border-radius:50%;outline:1px dashed #bd985e88;outline-offset:6px;background:radial-gradient(#253968,#111c3d)}
+.seal svg{width:65%;fill:none;stroke:#f8d690;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #f4bf6655)}
+.meaning{transform:rotateY(180deg);padding:12%}
+#turn-rune[aria-pressed=true] .runeface:first-child{transform:rotateY(-180deg)}
+#turn-rune[aria-pressed=true] .meaning{transform:rotateY(0)}
+#rune-hint{margin:14px auto}
+@media(prefers-reduced-motion:reduce){.runeface{transition:none}}
+</style></head><body><header><a href="/"><img src="/assets/brand/mecmua-wordmark.png" alt="Mecmûa"></a></header><main><p class="guidance-title">Choose your guidance</p><nav class="guidance" aria-label="Guidance categories"><button class="category" data-category="all" aria-pressed="false">All</button><button class="category selected" data-category="tarot" aria-pressed="true">Tarot</button><button class="category" data-category="numerology" aria-pressed="false">Numerology</button><button class="category" data-category="runes" aria-pressed="false">Runes</button></nav><label class="picker" hidden>Guidance
+<select id="guidance"><option value="tarot">Tarot</option><option value="runes">Runes</option><option value="numerology">Numerology</option><option value="all">All</option></select></label>
+<div class="controls"><button id="spin">Spin the wheel</button><button id="mute" aria-pressed="false">Sound on</button><a href="/#collection" class="open-collection">See all 22 cards</a></div><div class="instrument" id="instrument"><img class="layer" src="wheel.png" alt="Carved wooden wheel with a lapis and green gemstone world and gold centre"><div class="world" id="world"><img src="wheel.png" alt="" draggable="false"></div><div class="hub"><img src="wheel.png" alt=""></div><button class="centre-button" id="centre" aria-label="Spin the wheel"></button><div class="clicker" id="clicker" aria-hidden="true"><img src="leather-clicker.png" alt=""></div></div><p id="state" role="status" aria-live="polite">Ready</p><section id="collection" class="collection"><h2>The tarot collection</h2><p>Choose a card to see its artwork and scroll.</p><div id="card-grid" class="card-grid"></div></section></main><dialog id="rune" aria-labelledby="rune-title">
+<form method="dialog"><button aria-label="Close rune">×</button></form>
+<button id="turn-rune" aria-pressed="false">
+<span class="runeface"><small id="rune-number"></small><span class="seal"><svg viewBox="0 0 100 120" aria-hidden="true"><path id="mark"/></svg></span><strong id="rune-title"></strong></span>
+<span class="runeface meaning" aria-hidden="true"><small id="rune-key"></small><span id="rune-text"></span><span>✦</span></span>
+</button><div id="rune-hint"></div></dialog>
+<dialog id="reading" aria-labelledby="kind"><h2 id="kind"></h2><div id="symbol"></div><strong id="name"></strong><p id="words"></p><p id="credit"></p><form method="dialog"><button>Close</button></form></dialog><dialog id="tarot-card" aria-label="0 · The Beginning"><button type="button" class="close-card" aria-label="Close card">×</button><div class="card-turn" role="button" tabindex="0" aria-label="Flip card to read its message" aria-pressed="false"><div class="card-faces"><img class="card-front" alt=""><section class="card-back" inert aria-hidden="true"><span class="card-number">0</span><h2>The Beginning</h2><p>You do not need to see the whole path to take the first step.</p><p>Meet what is opening with curiosity. Let yourself begin before you have every answer.</p><p class="reflection">What small step feels alive to you?</p><span class="card-brand">MECMÛA</span></section></div></div><div id="caption" aria-live="polite"></div><button id="retry" hidden>Retry image</button></dialog><script>
 (()=>{'use strict';const world=document.getElementById('world'),instrument=document.getElementById('instrument'),clicker=document.getElementById('clicker'),spin=document.getElementById('spin'),centre=document.getElementById('centre'),mute=document.getElementById('mute'),state=document.getElementById('state');let angle=0,running=false,frame=0,muted=false,context,buffer,drag=null,lastTick=-1,lastVoice=0,spinBuffer,source,spinGain,loading;
 const NAMES = [
       ['Ar-Raḥmān','الرحمن','The Most Merciful'],['Ar-Raḥīm','الرحيم','The Bestower of Mercy'],['Al-Malik','الملك','The Sovereign'],['Al-Quddūs','القدوس','The Most Holy'],['As-Salām','السلام','The Source of Peace'],['Al-Muʾmin','المؤمن','The Giver of Security'],['Al-Muhaymin','المهيمن','The Guardian'],['Al-ʿAzīz','العزيز','The Almighty'],['Al-Jabbār','الجبار','The Compeller'],['Al-Mutakabbir','المتكبر','The Supreme in Greatness'],
@@ -247,9 +269,33 @@ for(const button of choices) button.onclick=()=>{
 };
 function lockCategories(locked){picker.disabled=locked;for(const choice of choices)choice.disabled=locked}
 picker.onchange=()=>{cardDialog.close();state.textContent='Ready'};
+const marks=[
+'M30 108V12M30 43L70 13M30 70L70 40','M24 108V12L76 37V108','M34 12V108M34 30L72 60L34 90','M30 108V12L70 40M30 46L70 74',
+'M29 108V12L72 36L29 60L74 108','M75 23L25 60L75 97','M18 20L82 100M82 20L18 100','M30 108V12L72 38L30 64',
+'M23 12V108M77 12V108M23 37L77 83','M50 12V108M17 38L83 82','M50 12V108','M46 16L77 43L52 65M54 104L23 77L48 55',
+'M18 83L50 108V12L82 37','M78 12L50 37L22 12V108L50 83L78 108','M50 108V12M16 26L50 60L84 26','M71 12L27 67L73 53L29 108',
+'M50 108V12M17 45L50 12L83 45','M29 108V12L72 36L29 60L72 84Z','M20 108V12L50 50L80 12V108','M20 108V12L80 67M80 108V12L20 67',
+'M30 108V12L72 47','M50 22L82 60L50 98L18 60Z','M16 20L84 100V20L16 100Z','M19 108L81 48L50 12L19 48L81 108'];
+const rune=document.getElementById('rune'),turn=document.getElementById('turn-rune');
+function flipRune(back){
+ turn.setAttribute('aria-pressed',String(back));
+ turn.firstElementChild.setAttribute('aria-hidden',String(back));
+ turn.lastElementChild.setAttribute('aria-hidden',String(!back));
+ document.getElementById('rune-hint').textContent=back?'Tap for rune':'Tap for meaning';
+}
+turn.onclick=()=>flipRune(turn.getAttribute('aria-pressed')!=='true');
 function revealReading(category){
  const deck=decks[category];
  const entry=deck[Math.floor(Math.random()*deck.length)];
+ if(category==='runes'){
+  const i=deck.indexOf(entry);
+  document.getElementById('mark').setAttribute('d',marks[i]);
+  document.getElementById('rune-number').textContent='Elder Futhark · '+String(i+1).padStart(2,'0');
+  document.getElementById('rune-title').textContent=entry.title;
+  document.getElementById('rune-key').textContent=entry.title+' · '+entry.foot;
+  document.getElementById('rune-text').textContent=entry.body;
+  flipRune(false); rune.showModal(); turn.focus(); return;
+ }
  const symbol=document.getElementById('symbol');
  symbol.style.color=entry.colour||'';
  symbol.lang=entry.arabic?'ar':'en';
@@ -318,7 +364,7 @@ for(const card of tarotDeck){
 cardDialog.querySelector('.close-card').addEventListener('click',()=>cardDialog.close());
 
 function finish(a){lockCategories(false);
- const keys=['tarot',...Object.keys(decks)];
+ const keys=Array.from(choices,b=>b.dataset.category).filter(key=>key!=='all');
  const category=picker.value==='all'?keys[Math.floor(Math.random()*keys.length)]:picker.value;
  if(category==='tarot'){selectTarot(drawTarot());if(!cardDialog.open)showCard();}
  else revealReading(category);
