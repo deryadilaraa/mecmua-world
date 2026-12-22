@@ -15,3 +15,7 @@ The site, navigation, imagery, search, and browser-based features are available.
 ## Local preview
 
 Run `python3 -m http.server 8000 --directory dist` and open http://localhost:8000/.
+
+## My Year Wheel
+
+The complete editor lives at `dist/year-wheel/` and is served directly by GitHub Pages. It requires no ChatGPT Site or external app host. Calendar entries, palette and centre image are saved in the current browser; export entries to move them elsewhere. The site's demo account dialog is not authentication and must not be used to secure member data. The original Mecmûa Worker repository contains the verified Access and D1 member version for when actual member sign-in is configured.
