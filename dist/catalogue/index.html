@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mecmûa Catalogue — Studio</title>
+<meta name="description" content="The private workspace for your creative collection.">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div id="app">
+<aside class="sidebar">
+  <a class="brand" href="../"><span class="brand-mark">M</span><span>MECMÛA<span class="brand-sub">CATALOGUE</span></span></a>
+  <div class="workspace"><span class="workspace-icon">✳</span><span><strong>My studio</strong><small id="workspaceMode">Local workspace</small></span></div>
+  <nav aria-label="Workspace">
+    <p class="nav-label">WORKSPACE</p>
+    <button class="nav-item active" data-view="all"><span class="nav-icon">▦</span>All objects<span class="count" id="navCount"></span></button>
+    <button class="nav-item" data-view="draft"><span class="nav-icon">◷</span>Drafts</button>
+    <button class="nav-item" data-view="published"><span class="nav-icon">◈</span>Published</button>
+    <button class="nav-item" data-view="sale"><span class="nav-icon">◇</span>For sale</button>
+    <div class="collection-heading"><p class="nav-label">COLLECTIONS</p><button id="newCollection" class="icon-btn" title="New collection" aria-label="New collection">+</button></div>
+    <div id="collectionNav"></div>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="nav-item" id="showcaseBtn"><span class="nav-icon">↗</span>Showcase</button>
+    <button class="nav-item" id="settingsBtn"><span class="nav-icon">⚙</span>Settings & backup</button>
+    <a class="site-link" href="../">← Back to Mecmûa</a>
+  </div>
+</aside>
+<main>
+<header class="topbar"><div class="breadcrumb"><span>Mecmûa</span><span class="slash">/</span><strong id="breadView">Catalogue</strong></div><div class="top-actions"><span class="mode-tag" id="modeTag"><i></i>Local mode</span><button class="secondary" id="connectBtn">Connect cloud</button><button class="primary" id="addBtn">+ Add object</button></div></header>
+<div class="content">
+  <section class="intro"><div><div class="eyebrow">THE CREATIVE WORKSPACE</div><h1 id="pageTitle">Your catalogue.</h1><p id="pageDescription">Collect, contextualise and bring your work into the world.</p></div><div class="intro-right"><button class="text-btn" id="editCollection" hidden>Edit collection</button><button class="secondary" id="previewBtn">View showcase ↗</button></div></section>
+  <div class="stats" id="stats"></div>
+  <section class="starter" id="starter" hidden><div class="section-head"><h2>Collections</h2><button class="text-btn" id="starterNew">+ New collection</button></div><div class="collection-tiles" id="collectionTiles"></div></section>
+  <section class="objects">
+    <div class="section-head"><h2 id="objectsHeading">All objects</h2><span id="resultsLabel" class="muted"></span></div>
+    <div class="toolbar"><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search title, creator, tags…"></div><select id="typeFilter" aria-label="Filter by object type"><option value="">All types</option><option>Art</option><option>Design</option><option>Textile</option><option>Photography</option><option>Document</option><option>Publication</option><option>Digital product</option><option>Other</option></select><select id="sort" aria-label="Sort objects"><option value="recent">Recently added</option><option value="az">Title A–Z</option><option value="updated">Recently edited</option></select><div class="toggle"><button id="gridBtn" class="selected" aria-label="Grid view" title="Grid view">▦</button><button id="listBtn" aria-label="List view" title="List view">☰</button></div></div>
+    <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="Upload files"><span class="upload-mark">↑</span><div><strong>Drop your files here</strong><small>Images, PDFs, documents and other creative files · up to 25 MB each</small></div><button class="secondary" type="button" id="browseBtn">Browse files</button></div>
+    <input type="file" id="fileInput" multiple hidden>
+    <div id="objectGrid" class="object-grid"></div>
+    <div id="emptyState" class="empty" hidden><h3>No objects yet.</h3><p>Upload an image or file, or add an object using a title, link and notes.</p><button class="primary" id="emptyAdd">+ Add first object</button></div>
+  </section>
+  <footer>Catalogue · Your creative archive, not a public feed. <span id="footerMode">Saved in this browser.</span></footer>
+</div>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="objectDialog"><form id="objectForm">
+  <div class="dialog-head"><div><div class="eyebrow">OBJECT RECORD</div><h2 id="objectDialogTitle">Add object</h2></div><button type="button" class="close" data-close="objectDialog" aria-label="Close">×</button></div>
+  <div class="dialog-body object-form">
+    <div class="file-panel"><div id="filePreview" class="file-preview"><span>◇</span><small>No image</small></div><label class="file-pick">Choose file<input id="recordFile" type="file"></label><small id="fileName" class="muted">Optional · 25 MB maximum</small><button type="button" id="downloadFile" class="text-btn" hidden>Download original</button><button type="button" id="removeFile" class="text-btn danger" hidden>Remove attachment</button></div>
+    <div class="fields">
+      <label>Title *<input name="title" required maxlength="200" placeholder="Name of the object"></label>
+      <div class="form-row"><label>Collection<select name="collection_id" id="recordCollection"></select></label><label>Type<select name="kind"><option>Art</option><option>Design</option><option>Textile</option><option>Photography</option><option>Document</option><option>Publication</option><option>Digital product</option><option>Other</option></select></label></div>
+      <div class="form-row"><label>Creator / maker<input name="creator" maxlength="160" placeholder="Artist, author, brand"></label><label>Date / period<input name="date_label" maxlength="100" placeholder="2026, circa 1800…"></label></div>
+      <div class="form-row"><label>Place / origin<input name="place" maxlength="160" placeholder="Istanbul, Türkiye"></label><label>Medium / material<input name="medium" maxlength="160" placeholder="Ink, ceramic, silk…"></label></div>
+      <label>Description / context<textarea name="description" rows="3" maxlength="6000" placeholder="The story, significance or concept behind this object…"></textarea></label>
+      <div class="form-row"><label>Source URL<input name="source_url" type="url" placeholder="https://..."></label><label>Rights / attribution<input name="rights" maxlength="300" placeholder="Credit, licence, provenance"></label></div>
+      <label>Tags<input name="tags" maxlength="300" placeholder="Sacred art, design, research…"></label>
+      <label>Private notes <span class="muted">(never published)</span><textarea name="private_notes" rows="2" maxlength="6000"></textarea></label>
+      <fieldset><legend>Showcase & commerce</legend><label>Visibility<select name="status"><option value="draft">Draft · private</option><option value="published">Published · showcase</option></select></label><small class="muted" id="publishHint">In local mode, published objects appear only in your preview and exported showcase.</small>
+      <div class="form-row price-row"><label>Price (optional)<input name="price" type="number" min="0.01" step="0.01" max="1000000" placeholder="22.00"></label><label>Currency<select name="currency"><option>AUD</option><option>USD</option><option>EUR</option><option>GBP</option><option>TRY</option></select></label></div>
+      <label>Stripe Payment Link<input name="checkout_url" type="url" placeholder="https://buy.stripe.com/…"></label><small class="muted">Use a Stripe-hosted Payment Link. Verify price and currency match in Stripe before publishing.</small></fieldset>
+    </div>
+  </div>
+  <div class="dialog-actions"><button type="button" id="deleteObject" class="text-btn danger" hidden>Delete object</button><span class="spacer"></span><button type="button" class="secondary" data-close="objectDialog">Cancel</button><button type="submit" class="primary" id="saveObject">Save object</button></div>
+</form></dialog>
+<dialog id="collectionDialog"><form id="collectionForm"><div class="dialog-head"><h2 id="collectionDialogTitle">New collection</h2><button type="button" class="close" data-close="collectionDialog" aria-label="Close">×</button></div><div class="dialog-body"><label>Name *<input name="name" required maxlength="100" placeholder="Sacred Art"></label><label>Description<textarea name="description" rows="3" maxlength="500" placeholder="What brings these objects together?"></textarea></label></div><div class="dialog-actions"><button type="button" id="deleteCollection" class="text-btn danger" hidden>Delete</button><span class="spacer"></span><button type="button" class="secondary" data-close="collectionDialog">Cancel</button><button type="submit" class="primary">Save collection</button></div></form></dialog>
+<dialog id="settingsDialog"><div class="dialog-head"><h2>Settings & backup</h2><button type="button" class="close" data-close="settingsDialog" aria-label="Close">×</button></div><div class="dialog-body settings-body"><h3>Cloud workspace</h3><p id="cloudStatus">Local mode · files are stored in this browser, not online.</p><form id="cloudForm"><label>Supabase project URL<input type="url" name="url" placeholder="https://your-project.supabase.co"></label><label>Publishable / anon key<input name="key" autocomplete="off" placeholder="sb_publishable_… or anon JWT"></label><small class="muted">Never enter your service-role key or Stripe secret key. Run the provided database migration before connecting.</small><button class="primary" type="submit">Connect project</button></form><form id="authForm" hidden><label>Email<input type="email" name="email" required placeholder="you@studio.com"></label><button class="primary" type="submit">Send sign-in link</button></form><div class="button-row"><button id="signOut" class="secondary" hidden>Sign out to local mode</button><button id="disconnect" class="secondary" hidden>Disconnect project</button></div><hr><h3>Data & portability</h3><p>Keep a copy of your catalogue and attachments. A backup may contain private information.</p><div class="button-row"><button id="backupBtn" class="secondary">Export backup</button><button id="importBtn" class="secondary">Import local backup</button><button id="csvBtn" class="secondary">Export CSV</button></div><input id="backupInput" type="file" accept=".json,application/json" hidden></div></dialog>
+<dialog id="showcaseDialog" class="showcase-dialog"><div class="dialog-head"><div><div class="eyebrow">PUBLIC-FACING PREVIEW</div><h2>Showcase</h2></div><button type="button" class="close" data-close="showcaseDialog" aria-label="Close">×</button></div><div class="dialog-body"><div class="showcase-tools"><p id="showcaseHint"></p><div class="button-row"><button id="shareBtn" class="secondary" hidden>Copy public link</button><button id="exportShowcase" class="primary">Export showcase HTML</button></div></div><div id="showcaseCards" class="showcase-grid"></div></div></dialog>
+<section id="publicPage" hidden></section>
+</body></html>
