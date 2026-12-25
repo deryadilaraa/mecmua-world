@@ -9,13 +9,14 @@
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../tokens/fonts.css">
   <link rel="stylesheet" href="../tokens/typography.css">
-  <link rel="stylesheet" href="clock-natural.css">
-  <script src="clock.js" defer></script>
+  <link rel="stylesheet" href="clock-still.css">
+  <script src="clock-still.js" defer></script>
+  <script src="rain-ambient.js" defer></script>
 </head>
 <body>
 <main class="breathe-room">
   <div class="breathe-scene" aria-hidden="true">
-    <video id="background-video" muted loop playsinline preload="auto" poster="media/rainy-sea-natural-poster.jpg" src="media/rainy-sea-natural.mp4"></video>
+    <canvas id="ambient-rain" aria-hidden="true"></canvas>
   </div>
   <div class="breathe-atmosphere" aria-hidden="true"></div>
   <header class="breathe-header">
