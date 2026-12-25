@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1426">
+  <meta name="description" content="A quiet breathing sanctuary within Mecmûa. Inhale for 9 seconds, hold for 9, exhale for 9, at your own pace.">
+  <title>Breathing Clock · Mecmûa</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="clock.css">
+  <script src="clock.js" defer></script>
+</head>
+<body>
+<main class="breathe-room">
+  <div class="breathe-scene" aria-hidden="true">
+    <video id="background-video" muted loop playsinline preload="auto" poster="media/rainy-sea-poster.jpg" src="media/rainy-sea-slow.mp4"></video>
+  </div>
+  <div class="breathe-atmosphere" aria-hidden="true"></div>
+  <header class="breathe-header">
+    <a href="../" class="breathe-brand">Mecmûa <small>Mistik Müze</small></a>
+    <a href="../" class="breathe-back">Back to Mecmûa</a>
+  </header>
+  <section class="breathe-content" aria-labelledby="breathe-title">
+    <div class="breathe-heading">
+      <h1 id="breathe-title">The Breathing Clock</h1>
+      <p>Inhale 9 · Hold 9 · Exhale 9</p>
+    </div>
+    <div class="breathe-dial" id="breath-dial">
+      <div class="breathe-ring" id="breath-ring" data-phase="-1" aria-hidden="true"></div>
+      <div class="breathe-ticks" id="breath-ticks" aria-hidden="true"></div>
+      <div class="breathe-segment segment-0">Inhale<small>9 sec</small></div>
+      <div class="breathe-segment segment-1">Hold<small>9 sec</small></div>
+      <div class="breathe-segment segment-2">Exhale<small>9 sec</small></div>
+      <div class="breathe-orbit" aria-hidden="true"><i></i></div>
+      <div class="breathe-core">
+        <div class="breathe-phase" id="phase" aria-live="polite">Be still</div>
+        <div class="breathe-count" id="count" aria-hidden="true">9</div>
+        <div class="breathe-cycle" id="cycle-label">27-second cycle</div>
+      </div>
+    </div>
+    <div class="breathe-controls">
+      <div class="breathe-session" aria-label="Session duration">
+        <button type="button" data-minutes="1" aria-pressed="false">1 min</button>
+        <button type="button" data-minutes="3" class="selected" aria-pressed="true">3 min</button>
+        <button type="button" data-minutes="5" aria-pressed="false">5 min</button>
+        <button type="button" data-minutes="10" aria-pressed="false">10 min</button>
+        <button type="button" data-minutes="0" aria-label="Unlimited session" aria-pressed="false">∞</button>
+      </div>
+      <div class="breathe-actions">
+        <button type="button" class="breathe-start" id="begin">Begin</button>
+        <button type="button" class="breathe-reset" id="reset" disabled>Reset</button>
+      </div>
+      <div class="breathe-time" aria-label="Elapsed session time"><span id="elapsed">0:00 / 3:00</span><span id="breaths">0 breaths</span></div>
+      <div class="breathe-sound">
+        <button type="button" class="breathe-sound-toggle" id="sound" aria-pressed="true"><span aria-hidden="true">✧</span> Sound <span class="breathe-sound-state" id="sound-state">On</span></button>
+        <div class="breathe-mixer">
+          <label class="breathe-volume"><span>Rain</span><input aria-label="Rain volume" id="rain-volume" type="range" min="0" max="100" value="30"></label>
+          <label class="breathe-volume"><span>Flute &amp; chimes</span><input aria-label="Flute and chimes volume" id="music-volume" type="range" min="0" max="100" value="60"></label>
+        </div>
+      </div>
+      <button type="button" class="breathe-retry" id="retry" hidden>Soundscape couldn’t play. Tap to try again.</button>
+    </div>
+    <p class="breathe-note">Breathe gently. If holding your breath feels uncomfortable, return to your natural rhythm.</p>
+  </section>
+  <audio id="music" preload="none" loop src="media/soft-ney-chimes.mp3"></audio>
+  <audio id="rain" preload="none" loop src="media/whisper-rain.mp3"></audio>
+</main>
+</body>
+</html>
