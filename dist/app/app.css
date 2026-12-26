@@ -1,0 +1,43 @@
+:root{color-scheme:dark;--night:#13173b;--gold:#e0c296;--cream:#f6eee2;--muted:#c6bec0}
+*{box-sizing:border-box}
+html{min-height:100%;background:#0b1024}
+body{margin:0;color:var(--cream);font-family:var(--font-text,'EB Garamond',Georgia,serif);min-height:100dvh;background:radial-gradient(ellipse at 85% 5%,#263153 0,transparent 45%),radial-gradient(ellipse at 4% 65%,#262344 0,transparent 45%),linear-gradient(160deg,#101735,#090d1f 80%);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a,button{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+button{font:inherit;cursor:pointer;color:inherit}
+[hidden]{display:none!important}
+.sanctuary{max-width:840px;margin:auto;padding:36px 32px 28px}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.masthead a{display:inline-flex;align-items:center}
+.masthead img{width:190px;height:auto;display:block}
+.glass{background:linear-gradient(145deg,#fff1,#ffffff05);border:1px solid #ead4b22b;box-shadow:inset 0 1px 0 #ffffff13,0 8px 28px #0002;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.install{border-radius:100px;padding:10px 17px;font:12px var(--font-mono,'DM Mono',monospace);white-space:nowrap;color:var(--gold);min-height:44px}
+.install span{margin-left:7px}
+.install-info{margin-top:16px;border-radius:20px;padding:10px 20px;font-size:17px;line-height:1.5}
+.install-info p{margin:8px 0}
+.intro{padding:39px 0 24px}
+h1,h2,p{margin:0}
+h1{font-family:var(--font-serif,'Cormorant Garamond',Georgia,serif);font-weight:400;font-size:clamp(39px,7vw,65px);line-height:1;letter-spacing:-.035em;color:#f1e3ce}
+.chambers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chamber{position:relative;isolation:isolate;display:flex;align-items:flex-end;overflow:hidden;min-height:224px;border-radius:26px;border:1px solid #d0b98a3b;background:linear-gradient(145deg,#2a3454,#141831);text-decoration:none;color:var(--cream);box-shadow:0 10px 32px #0005,inset 0 1px 0 #ffffff22;transition:border-color .25s,box-shadow .25s}
+.chamber:hover{border-color:#e0c296aa;box-shadow:0 10px 38px #0007,inset 0 1px 0 #ffffff22}
+.breathe{grid-column:1/-1;min-height:242px;background:#162733 url('../breathe/media/ocean-rain-still.webp') center 53%/cover no-repeat}
+.breathe:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b16260a,#091121b0 78%,#070c1de0)}
+.wheel{background:radial-gradient(ellipse at 70% 22%,#3c455a,#171c34 68%)}
+.wheel-art{position:absolute;z-index:-2;top:-26%;right:-2%;width:83%;height:auto;opacity:.85;filter:drop-shadow(0 8px 18px #0009)}
+.wheel:before,.year:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 26%,#10142835 49%,#0a1024d9 100%)}
+.year{background:radial-gradient(ellipse at 75% 17%,#38415d,#191a36 70%)}
+.year-art{position:absolute;top:-27%;right:-3%;width:82%;aspect-ratio:1;display:grid;place-items:center;border:1px solid #dfbc7b95;border-radius:50%;background:repeating-conic-gradient(from -15deg,#d4b17560 0deg .36deg,transparent .36deg 30deg),radial-gradient(circle,#1c294b 0 47%,transparent 47.2%);box-shadow:inset 0 0 0 11px #171e3f77,inset 0 0 0 12px #b8a27950,inset 0 0 0 26px #171e3f44,inset 0 0 0 27px #b8a27950,0 12px 25px #0005;z-index:-2}
+.year-art span{font:400 clamp(27px,5vw,48px) var(--font-serif,'Cormorant Garamond',Georgia,serif);color:#ddc498;background:#1d2a4b;border:1px solid #c4aa7988;border-radius:50%;width:55%;height:55%;display:grid;place-items:center}
+.chamber-content{z-index:1;display:flex;justify-content:space-between;align-items:flex-end;width:100%;padding:20px 22px;gap:10px;border-top:1px solid #d7c4a625;background:linear-gradient(0deg,#10182c8c,#19253d22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.kicker{font:10px var(--font-mono,'DM Mono',monospace);text-transform:uppercase;letter-spacing:.19em;color:var(--gold)}
+h2{font:400 clamp(30px,5vw,42px)/1.05 var(--font-serif,'Cormorant Garamond',Georgia,serif);margin:5px 0 3px}
+.chamber p{font-size:16px;color:#e2d9ce}
+.arrow{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;background:#f6e2c610;border:1px solid #e8d2ab55;border-radius:50%;color:var(--gold);font:22px Georgia,serif}
+footer{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:24px 2px;color:#bcb7c5;font:11px/1.5 var(--font-mono,'DM Mono',monospace)}
+footer button{border:0;padding:8px 0;background:none;color:var(--gold);text-decoration:underline;text-underline-offset:4px;font-size:11px;text-align:left}
+footer button:disabled{opacity:.7;cursor:default;text-decoration:none}
+footer small{font-size:10px;color:#bcb7c5}
+@media(max-width:520px){.sanctuary{padding:22px 18px 14px}.masthead img{width:148px}.install{font-size:11px;padding:10px 12px}.intro{padding:34px 0 20px}.chambers{gap:11px}.chamber{border-radius:21px;min-height:196px}.breathe{min-height:232px}.chamber-content{padding:14px 13px;gap:6px}.chamber h2{font-size:30px}.chamber p{font-size:14px}.kicker{font-size:9px;letter-spacing:.11em}.arrow{width:29px;height:29px;flex-basis:29px;font-size:18px}.wheel-art,.year-art{width:105%;top:-12%;right:-14%}.year-art span{font-size:28px}}
+@media(max-width:355px){.sanctuary{padding-inline:12px}.chamber h2{font-size:25px}.chamber-content{padding:12px 9px}.arrow{width:25px;height:25px;flex-basis:25px}.masthead img{width:130px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

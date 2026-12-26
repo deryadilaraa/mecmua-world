@@ -1,0 +1,22 @@
+{
+  "id": "./app/",
+  "name": "Mecmûa",
+  "short_name": "Mecmûa",
+  "description": "A space for stillness, guidance and intention.",
+  "start_url": "./app/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#13173b",
+  "theme_color": "#13173b",
+  "lang": "en",
+  "icons": [
+    {"src":"app/icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"app/icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"app/icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts": [
+    {"name":"Breathe","url":"./breathe/","description":"Guided breathing"},
+    {"name":"The Wheel","url":"./","description":"Tarot and runes"},
+    {"name":"My Year","url":"./year-wheel/","description":"Your personal year wheel"}
+  ]
+}

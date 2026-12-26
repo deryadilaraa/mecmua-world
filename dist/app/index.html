@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13173b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mecmûa">
+<meta name="description" content="Mecmûa — a space for stillness, guidance and intention.">
+<title>Mecmûa · App</title>
+<link rel="manifest" href="../app.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../tokens/fonts.css">
+<link rel="stylesheet" href="../tokens/typography.css">
+<link rel="stylesheet" href="app.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<main class="sanctuary">
+  <header class="masthead">
+    <a href="../" aria-label="Mecmûa website"><img src="../assets/brand/mecmua-wordmark.png" alt="Mecmûa" width="218" height="64"></a>
+    <button class="install glass" id="install" type="button" aria-expanded="false">Install app <span aria-hidden="true">↓</span></button>
+  </header>
+  <section id="install-info" class="install-info glass" hidden aria-label="Installation instructions">
+    <p><strong>iPhone &amp; iPad</strong> — in Safari, tap Share, then Add to Home Screen.</p>
+    <p><strong>Android &amp; desktop</strong> — use your browser's Install app or Add to Home Screen option, when available.</p>
+  </section>
+  <div class="intro">
+    <h1>Return to yourself.</h1>
+  </div>
+  <section class="chambers" aria-label="Mecmûa experiences">
+    <a class="chamber breathe" href="../breathe/">
+      <div class="chamber-content"><div><span class="kicker">Stillness</span><h2>Breathe</h2><p>9 · 9 · 9</p></div><span class="arrow" aria-hidden="true">↗</span></div>
+    </a>
+    <a class="chamber wheel" href="../">
+      <img class="wheel-art" src="../previews/wheel/wheel.png" alt="">
+      <div class="chamber-content"><div><span class="kicker">Guidance</span><h2>The Wheel</h2><p>Tarot &amp; runes</p></div><span class="arrow" aria-hidden="true">↗</span></div>
+    </a>
+    <a class="chamber year" href="../year-wheel/">
+      <div class="year-art" aria-hidden="true"><span>2027</span></div>
+      <div class="chamber-content"><div><span class="kicker">Intention</span><h2>My Year</h2><p>Your personal wheel</p></div><span class="arrow" aria-hidden="true">↗</span></div>
+    </a>
+  </section>
+  <footer>
+    <p id="offline-status" role="status" aria-live="polite">Preparing offline access…</p>
+    <button id="save-deck" type="button" hidden>Save all 22 tarot cards offline <small>15 MB</small></button>
+  </footer>
+</main>
+</body>
+</html>
