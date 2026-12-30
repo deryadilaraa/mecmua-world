@@ -2,7 +2,7 @@
 // Public, device-local experiences only. No account routes, APIs, or private entries.
 const SCOPE=new URL(self.registration.scope);
 const PREFIX='mecmua-app-'+SCOPE.pathname+'-';
-const CORE=PREFIX+'core-v1';
+const CORE=PREFIX+'core-v2';
 const DECK=PREFIX+'tarot-v1';
 const DOCUMENTS=new Map([
   ['', ''],['index.html',''],
@@ -115,3 +115,4 @@ self.addEventListener('fetch',event=>{
   }
   if(DECK_SET.has(path))event.respondWith(assetResponse(request,path,DECK));
 });
+

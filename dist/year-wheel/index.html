@@ -26,14 +26,84 @@
 [hidden]{display:none!important}.member-loading>header,.member-loading>main,.member-loading>dialog,.member-loading>#toast{visibility:hidden}.member-gate{min-height:100dvh;background:radial-gradient(ellipse at center,#202e50,#10192d 70%);position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center;gap:18px}.member-gate h1{font:normal 50px Georgia,serif;color:#e6c785;margin:0}.member-gate p{color:#ede6d8;margin:0 0 12px}.gate-signin{padding:12px 20px;border:1px solid #d6b776;border-radius:30px;color:#0a0e24;background:#e6c785;font-size:15px;text-decoration:none}.mecmua-wordmark{font:26px Georgia,serif;color:var(--heading);text-decoration:none;letter-spacing:2px}.brand a{color:inherit;text-decoration:none}.member-link{color:var(--ink);border:1px solid var(--line);border-radius:7px;text-decoration:none;padding:9px 12px;font-size:13px;white-space:nowrap}.member-link:hover{background:var(--hover)}.save-status{max-width:235px}.sync-retry{font-size:12px;padding:7px 10px}.brand small{font-size:12px;letter-spacing:1px}.member-loading #gateRetry{color:#ede6d8;border-color:#d6b776}.artwork-preview img[hidden]{display:none}.artwork-preview{background:var(--paper)}.artwork-preview span{color:var(--heading)}.member-link:focus-visible,.brand a:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 @media(max-width:760px){.header-actions{flex-wrap:wrap}.member-link{font-size:12px;padding:7px 9px}.save-status{display:inline!important;font-size:11px;flex-basis:100%;text-align:right}.brand small{font-size:10px}.brand strong{font-size:20px}}
 @media print{#memberGate{display:none!important}}
+/* Optional celestial layer — follows the user's calendar palette. */
+[hidden]{display:none!important}
+.intro{align-items:center;justify-content:space-between}
+.astro-toggle{display:inline-flex;align-items:center;gap:9px;min-height:45px;padding:9px 16px;border-radius:40px;font-size:13px;color:var(--ink);border-color:var(--wine);background:var(--surface);white-space:nowrap}
+.astro-toggle .astro-star{font:21px Georgia,serif;line-height:1;color:var(--wine)}
+.astro-toggle.active{background:var(--wine);color:var(--on-accent)}
+.astro-toggle.active .astro-star{color:var(--on-accent)}
+.astro-toggle .astro-switch-dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.7}
+.astro-month-ring{cursor:pointer;stroke:var(--wheel-line);stroke-width:.7;outline:none;transition:fill .15s}
+.astro-month-ring:hover,.astro-month-ring:focus{stroke:var(--ink);stroke-width:2.3;fill:var(--selected)!important}
+.astro-ring-type{font-family:Georgia,serif;letter-spacing:.9px}
+.astro-legend-star{color:var(--wine);font-size:15px;margin-right:3px}
+.astro-card{position:relative;margin:16px 16px 3px;padding:17px 16px 15px;border:1px solid var(--wheel-line);border-radius:13px;background:var(--paper);background:linear-gradient(144deg,color-mix(in srgb,var(--surface) 89%,var(--astro-accent)),var(--paper));box-shadow:inset 0 1px 0 color-mix(in srgb,var(--astro-accent) 22%,transparent);overflow:hidden}
+.astro-card::before{content:'';position:absolute;right:-54px;top:-58px;width:180px;height:180px;border:1px solid var(--wheel-line);border-radius:50%;opacity:.25;box-shadow:0 0 0 12px transparent,0 0 0 13px var(--wheel-line),0 0 0 28px transparent,0 0 0 29px var(--wheel-line);pointer-events:none}
+.astro-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}
+.astro-card-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.astro-card-month{font-size:11px;line-height:1.5;color:var(--heading);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.07em;position:relative}
+.astro-card h3{font:400 26px/1.12 Georgia,serif;position:relative;letter-spacing:-.55px;margin:0 0 10px;color:var(--heading)}
+.astro-card p{position:relative;margin:0;line-height:1.48;font-size:13px;color:var(--ink)}
+.astro-card .astro-signal{padding:8px 0 10px;color:var(--muted);font-size:11px;line-height:1.4}
+.astro-prompt{border-left:2px solid var(--wine);padding:9px 0 9px 12px;margin:5px 0 10px;font-size:16px;color:var(--heading);font-family:Georgia,serif;font-style:italic;line-height:1.35}
+.astro-next-step{font-size:12px!important;margin-bottom:13px!important}
+.astro-card .astro-lens-note{margin:0 0 8px;font-size:11px;color:var(--muted)}
+.astro-card-actions{display:grid;gap:7px}
+.astro-card-actions button{font-size:12px;min-height:38px}
+.astro-controls{display:flex;gap:5px}
+.astro-controls button{font:19px Georgia,serif;display:grid;place-items:center;width:31px;height:31px;padding:0;border-radius:50%;background:var(--surface)}
+.astro-controls button:disabled{opacity:.35;cursor:default}
+.astro-disclaimer{font-size:10px!important;line-height:1.4!important;color:var(--muted)!important;margin-top:10px!important}
+#astroDialog{color:var(--ink);background:var(--paper);border:1px solid var(--wheel-line);border-radius:21px;padding:0;box-shadow:0 25px 90px #0007;width:min(920px,calc(100% - 24px));max-height:calc(100dvh - 36px);overflow:auto;scrollbar-width:thin}
+#astroDialog::backdrop{background:#050814ba;backdrop-filter:blur(4px)}
+.astro-dialog-head{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;background:var(--paper);padding:24px 26px 16px;border-bottom:1px solid var(--line)}
+.astro-dialog-head h2{font:400 clamp(29px,5.5vw,43px)/1.04 Georgia,serif;letter-spacing:-.6px;color:var(--heading)}
+.astro-dialog-head p{font-size:11px;text-transform:uppercase;letter-spacing:.19em;color:var(--muted);margin:0 0 8px}
+#astroClose{width:37px;height:37px;display:grid;place-items:center;padding:0;border-radius:50%;font-size:19px}
+.astro-dialog-body{padding:20px 26px 26px}
+.astro-lenses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:19px}
+.astro-lenses button{border-radius:10px;min-height:42px;padding:8px 10px;font-size:13px;white-space:nowrap}
+.astro-lenses button span{margin-right:5px;font-size:15px}
+.astro-lens-summary{font:17px/1.5 Georgia,serif;margin:0 0 14px;color:var(--ink)}
+.astro-lens-themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:25px}
+.astro-lens-item{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:12px 14px}
+.astro-lens-item h3{font:18px Georgia,serif;margin:0 0 4px;color:var(--heading)}
+.astro-lens-item p{font-size:12px;margin:0;color:var(--muted);line-height:1.5}
+.astro-quarter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.astro-quarter{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:17px 14px 10px;overflow:hidden;border-top:2px solid var(--astro-accent)}
+.astro-quarter h3{font:21px/1.2 Georgia,serif;color:var(--heading);margin:0 0 5px}
+.astro-quarter-line{color:var(--muted);font-size:12px;margin:0 0 13px;line-height:1.4}
+.astro-month-button{display:grid;grid-template-columns:39px minmax(0,1fr) 18px;align-items:center;gap:9px;text-align:left;width:100%;margin-bottom:5px;padding:10px 8px;border-radius:8px;min-height:62px}
+.astro-month-button[aria-current=date]{border-color:var(--wine);background:var(--selected)}
+.astro-month-number{font:11px Arial,sans-serif;color:var(--heading);letter-spacing:.08em}
+.astro-month-button strong{font:16px Georgia,serif;line-height:1.15;display:block;color:var(--ink)}
+.astro-month-button small{display:block;font:11px/1.35 Arial,sans-serif;color:var(--muted);margin-top:5px}
+.astro-month-arrow{font-size:16px;color:var(--heading)}
+.astro-source{font-size:12px;color:var(--muted);line-height:1.5;margin:16px 0 0}
+@media(max-width:1000px){.astro-card{margin:12px 12px 3px;padding:15px 14px}.astro-card h3{font-size:23px}}
+@media(max-width:760px){.intro{flex-direction:row;align-items:center;gap:9px;margin-bottom:13px;flex-wrap:wrap}.astro-toggle{font-size:12px;padding:8px 11px;min-height:40px}.switch button{font-size:12px;padding:8px 10px}.astro-card{margin:13px 14px 3px;padding:17px}.astro-dialog-head{padding:21px 17px 15px}.astro-dialog-body{padding:16px}.astro-quarter-grid{grid-template-columns:1fr}.astro-lenses{grid-template-columns:repeat(2,1fr)}.astro-lens-themes{grid-template-columns:1fr}.astro-card-actions{grid-template-columns:1fr 1fr}.astro-card-actions button{font-size:12px;min-height:42px}}
+@media(max-width:350px){.astro-card-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.astro-month-ring{transition:none}}
+@media print{#astroDialog,.astro-card,.astro-toggle{display:none!important}}
+
 </style>
 </head>
 <body class="member-loading">
 <section id="memberGate" class="member-gate" aria-live="polite"><a class="mecmua-wordmark" href="../index.html">mecmûa</a><h1>2027</h1><p id="gateMessage">Opening your calendar…</p><a class="gate-signin" id="gateSignin" href="../index.html" hidden>Return to Mecmûa</a><button id="gateRetry" hidden>Try again</button></section>
 <header><div class="brand"><div class="brand-mark" aria-hidden="true"></div><div><strong><a href="../index.html">mecmûa</a></strong><small>My year wheel</small></div></div><div class="header-actions"><span class="save-status" id="saveState" role="status">Opening your calendar…</span><button class="sync-retry" id="retrySave" hidden>Retry save</button><a class="member-link" href="../app/">App</a><a class="member-link" id="signout" href="../account/index.html">Account</a><button id="appearanceBtn" title="Choose your own palette" aria-haspopup="dialog"><span class="palette-icon" aria-hidden="true"></span> Colours</button><button id="artworkBtn" aria-haspopup="dialog" title="Replace and frame the centre artwork">Image</button><button id="importBtn" title="Restore a backup">Import</button><button id="exportBtn" title="Download a backup of your entries">Export</button><button id="printBtn" class="primary">Print wheel</button><input type="file" id="importFile" class="file-input" accept=".json,application/json"></div></header>
-<main><section class="intro" style="justify-content:flex-end"><div class="switch" aria-label="Calendar view"><button id="yearView" class="active">Year wheel</button><button id="monthView">Month view</button></div></section>
-<div class="workspace"><section class="wheel-panel"><div class="wheel-toolbar"><div><select id="monthSelect" class="month-select" aria-label="Select month"></select><span class="toolbar-label" id="wheelHint">Select a date or month on the wheel</span></div><div class="small-controls" id="zoomControls"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomReset" aria-label="Reset zoom">100%</button><button id="zoomIn" aria-label="Zoom in">+</button></div></div><div class="print-only">2027 · YEAR WHEEL</div><div id="wheelScroll" class="wheel-scroll"><svg id="wheel" viewBox="0 0 1100 1100" role="group" aria-label="2027 circular calendar, select a date or month"></svg></div><div id="monthGrid" class="month-view" hidden></div><div class="legend"><span><i class="dot" style="background:var(--note)"></i>Notes</span><span><i class="dot" style="background:var(--intent)"></i>Intentions</span><span><i class="dot" style="background:var(--event)"></i>Events</span><span class="moon-key"><i class="moon-symbol"></i>New moon <i class="moon-symbol full"></i>Full moon</span></div></section>
-<aside class="planner" aria-label="Planning editor"><div class="planner-head"><p class="eyebrow" id="editorLabel">Daily planning</p><h2 id="editorTitle">1 January</h2><div id="phaseLine" class="phase-line"></div><div class="nav-date"><button id="previous" aria-label="Previous day">‹</button><input type="date" id="datePicker" min="2027-01-01" max="2027-12-31" value="2027-01-01"><button id="next" aria-label="Next day">›</button></div></div><div class="tabs" aria-label="Planning period"><button data-tab="day" class="on">Day</button><button data-tab="month">Month</button><button data-tab="year">Year</button></div><div class="editor" id="editor"></div><section class="upcoming"><h3 id="listTitle">January entries</h3><div id="entryList" class="entry-list"></div></section></aside></div>
+<main><section class="intro"><button id="astroToggle" class="astro-toggle" aria-pressed="true"><span class="astro-star" aria-hidden="true">✧</span><span id="astroToggleText">Astrology on</span><span class="astro-switch-dot" aria-hidden="true"></span></button><div class="switch" aria-label="Calendar view"><button id="yearView" class="active">Year wheel</button><button id="monthView">Month view</button></div></section>
+<div class="workspace"><section class="wheel-panel"><div class="wheel-toolbar"><div><select id="monthSelect" class="month-select" aria-label="Select month"></select><span class="toolbar-label" id="wheelHint">Select a date or month on the wheel</span></div><div class="small-controls" id="zoomControls"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomReset" aria-label="Reset zoom">100%</button><button id="zoomIn" aria-label="Zoom in">+</button></div></div><div class="print-only">2027 · YEAR WHEEL</div><div id="wheelScroll" class="wheel-scroll"><svg id="wheel" viewBox="0 0 1100 1100" role="group" aria-label="2027 circular calendar, select a date or month"></svg></div><div id="monthGrid" class="month-view" hidden></div><div class="legend"><span><i class="dot" style="background:var(--note)"></i>Notes</span><span><i class="dot" style="background:var(--intent)"></i>Intentions</span><span><i class="dot" style="background:var(--event)"></i>Events</span><span id="astroLegend" hidden><span class="astro-legend-star" aria-hidden="true">✧</span>Astrology themes</span><span class="moon-key"><i class="moon-symbol"></i>New moon <i class="moon-symbol full"></i>Full moon</span></div></section>
+<aside class="planner" aria-label="Planning editor"><div class="planner-head"><p class="eyebrow" id="editorLabel">Daily planning</p><h2 id="editorTitle">1 January</h2><div id="phaseLine" class="phase-line"></div><div class="nav-date"><button id="previous" aria-label="Previous day">‹</button><input type="date" id="datePicker" min="2027-01-01" max="2027-12-31" value="2027-01-01"><button id="next" aria-label="Next day">›</button></div></div><section id="astroCard" class="astro-card" aria-label="Monthly astrology guidance" hidden>
+  <div class="astro-card-top"><span class="astro-card-label">✧ Astrology</span><div class="astro-controls"><button id="astroPrev" aria-label="Previous astrology month">‹</button><button id="astroNext" aria-label="Next astrology month">›</button></div></div>
+  <div id="astroMonth" class="astro-card-month"></div><h3 id="astroTitle" tabindex="-1"></h3>
+  <p id="astroFocus"></p><p id="astroSignal" class="astro-signal"></p><p id="astroLensNote" class="astro-lens-note" hidden></p>
+  <blockquote id="astroPrompt" class="astro-prompt"></blockquote>
+  <p id="astroAction" class="astro-next-step"></p>
+  <div class="astro-card-actions"><button id="astroUsePrompt" class="primary">Add reflection to intentions</button><button id="astroExplore">Explore 2027 ↗</button></div>
+  <p class="astro-disclaimer">Symbolic guidance, not a forecast. Transits follow the supplied mind map and are not independently verified.</p>
+</section>
+<div class="tabs" aria-label="Planning period"><button data-tab="day" class="on">Day</button><button data-tab="month">Month</button><button data-tab="year">Year</button></div><div class="editor" id="editor"></div><section class="upcoming"><h3 id="listTitle">January entries</h3><div id="entryList" class="entry-list"></div></section></aside></div>
 <div class="footer"><span>Melbourne time · lunar ring shows approximate daily illumination.</span><span>Moon phase dates: <a href="https://sunpath3d.com/en/moon/melbourne/" target="_blank" rel="noopener">SunPath 3D</a> · <button id="restoreMobile" style="border:0;padding:3px;font-size:12px;text-decoration:underline">Restore backup</button></span></div></main><div id="toast" role="status"></div>
 <dialog id="appearanceDialog" aria-labelledby="appearanceTitle"><div class="appearance-head"><div><h2 id="appearanceTitle">Your colours</h2><p>Make the year wheel yours.</p></div><button id="closeAppearance" aria-label="Close colour editor">✕</button></div>
 <section class="appearance-presets" aria-label="Colour palettes"><div class="appearance-label">Palettes</div><div id="presets" class="preset-grid"></div></section>
@@ -47,5 +117,20 @@
 <div class="artwork-actions"><button id="resetCrop">Reset crop</button><button id="restoreArtwork">Remove image</button></div>
 <div class="appearance-footer"><button id="doneArtwork" class="primary">Done</button></div>
 </dialog>
+<dialog id="astroDialog" aria-labelledby="astroDialogTitle">
+  <div class="astro-dialog-head"><div><p>2027 · Astrology</p><h2 id="astroDialogTitle">The year in four movements</h2></div><button id="astroClose" aria-label="Close astrology overview">×</button></div>
+  <div class="astro-dialog-body">
+    <nav class="astro-lenses" aria-label="Astrology perspective">
+      <button data-astro-lens="master" aria-pressed="true"><span>✧</span>Master plan</button>
+      <button data-astro-lens="capricorn" aria-pressed="false"><span>♑</span>Capricorn</button>
+      <button data-astro-lens="aquarius" aria-pressed="false"><span>♒</span>Aquarius</button>
+      <button data-astro-lens="cusp" aria-pressed="false"><span>♑ ♒</span>Cusp</button>
+    </nav>
+    <p class="astro-lens-summary" id="astroLensSummary"></p><div class="astro-lens-themes" id="astroLensThemes"></div>
+    <div id="astroQuarterGrid" class="astro-quarter-grid"></div>
+    <p class="astro-source">Based on the supplied 2027 astrology mind map. This is a symbolic planning framework, not a verified ephemeris, birth chart, or promise of travel, career or financial outcomes.</p>
+  </div>
+</dialog>
 <script defer src="member-sync.js"></script>
 </body></html>
+
