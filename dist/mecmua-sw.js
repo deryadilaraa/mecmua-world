@@ -2,13 +2,14 @@
 // Public, device-local experiences only. No account routes, APIs, or private entries.
 const SCOPE=new URL(self.registration.scope);
 const PREFIX='mecmua-app-'+SCOPE.pathname+'-';
-const CORE=PREFIX+'core-v2';
+const CORE=PREFIX+'core-v3';
 const DECK=PREFIX+'tarot-v1';
 const DOCUMENTS=new Map([
   ['', ''],['index.html',''],
   ['app','app/'],['app/','app/'],['app/index.html','app/'],
   ['breathe','breathe/'],['breathe/','breathe/'],['breathe/index.html','breathe/'],
-  ['year-wheel','year-wheel/'],['year-wheel/','year-wheel/'],['year-wheel/index.html','year-wheel/']
+  ['year-wheel','year-wheel/'],['year-wheel/','year-wheel/'],['year-wheel/index.html','year-wheel/'],
+  ['year-wheel/mind-map','year-wheel/mind-map/'],['year-wheel/mind-map/','year-wheel/mind-map/'],['year-wheel/mind-map/index.html','year-wheel/mind-map/']
 ]);
 const CORE_PATHS=[
   '', 'app/', 'app/app.css','app/app.js','app.webmanifest',
@@ -17,7 +18,7 @@ const CORE_PATHS=[
   'assets/fonts/Marzo-Regular.otf','assets/fonts/Marzo-Regular.ttf',
   'breathe/','breathe/clock-still.css','breathe/clock-still.js','breathe/rain-ambient.js',
   'breathe/media/ocean-rain-still.webp','breathe/media/soft-ney-chimes.mp3','breathe/media/whisper-rain.mp3',
-  'year-wheel/','year-wheel/member-sync.js','year-wheel/theme.js','year-wheel/artwork.js','year-wheel/app.js',
+  'year-wheel/','year-wheel/mind-map/','year-wheel/member-sync.js','year-wheel/theme.js','year-wheel/artwork.js','year-wheel/app.js',
   'previews/wheel/wheel.png','previews/wheel/leather-clicker.png','previews/wheel/wheel-click.mp3'
 ];
 const CORE_SET=new Set(CORE_PATHS);
