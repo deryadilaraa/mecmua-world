@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10192d">
+<title>Mecmûa · 2027 Astrology Mind Map</title>
+<style>
+:root{color-scheme:dark;--night:#10192d;--ink:#ebe5d6;--gold:#c6a36a;--muted:#b8bac0;--line:#4d5666}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#10192d;color:var(--ink);font:14px Arial,Helvetica,sans-serif}body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{padding:13px clamp(12px,2.4vw,32px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:rgba(24,35,58,.94);border-bottom:1px solid #444959;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold);text-decoration:none}.seal{width:37px;height:37px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;flex-shrink:0}.seal:after{content:"";width:22px;height:22px;border:1px solid var(--gold);border-radius:50%;background:radial-gradient(circle,var(--gold) 1.5px,transparent 2px)}.wordmark{font:25px Georgia,serif;line-height:1}.sub{display:block;margin:5px 0 0;letter-spacing:1.8px;font-size:10px;text-transform:uppercase;color:#c3bfba}.actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+button,.link{background:rgba(255,255,255,.035);border:1px solid #515a6b;border-radius:7px;color:var(--ink);font:inherit;min-height:39px;padding:9px 12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,border .15s}
+button:hover,.link:hover{background:#253650;border-color:var(--gold)}button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.zoom{min-width:42px;font-size:20px;padding:4px 12px}.readout{font-variant-numeric:tabular-nums;min-width:48px;text-align:center;color:var(--gold)}
+.workspace{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:radial-gradient(ellipse at 35% 25%,rgba(33,48,70,.6),transparent 68%),#10192d;cursor:grab;scrollbar-color:#546174 #172237}
+.workspace.dragging{cursor:grabbing;user-select:none}.stage{position:relative;min-width:100%;min-height:100%}.canvas{position:absolute;left:0;top:0;transform-origin:0 0}.edges{position:absolute;inset:0;pointer-events:none}.edge{fill:none;stroke-width:2.3;stroke-linecap:round;opacity:.75}
+.canvas .node{position:absolute;display:flex;align-items:center;justify-content:flex-start;text-align:left;line-height:1.27;border:1px solid rgba(195,178,142,.24);border-radius:7px;padding:10px 13px;letter-spacing:.04px;font:16px/1.28 Georgia,'Times New Roman',serif;box-shadow:0 4px 16px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.035);cursor:default;overflow:hidden}
+.canvas .expandable{cursor:pointer;padding-right:35px}.canvas .expandable::after{content:'−';position:absolute;right:11px;top:50%;transform:translateY(-50%);width:18px;height:18px;font:17px/16px Arial,sans-serif;color:#d9cba9;border:1px solid rgba(217,203,169,.25);border-radius:50%;text-align:center}.canvas .expandable[aria-expanded=false]::after{content:'+'}.canvas .expandable:hover{border-color:var(--gold);filter:brightness(1.14)}
+.canvas .d0{background:linear-gradient(135deg,#33344a,#242e43);border-color:#b99a61;color:#eed8a8;font-size:19px;box-shadow:0 10px 36px rgba(0,0,0,.25),inset 0 0 20px rgba(198,163,106,.04)}
+.canvas .d1{background:linear-gradient(135deg,#263950,#202e44);color:#e5d2a6;border-color:#617082;font-size:17px}
+.canvas .d2{background:linear-gradient(135deg,#2a4147,#22363e);border-color:#587375;color:#e1e9de}
+.canvas .d3{background:linear-gradient(135deg,#2e494a,#293c42);border-color:rgba(118,155,147,.4);color:#f0eee0;font-size:15.5px}
+.canvas .d3:hover{border-color:#afc9b7}
+footer{flex-shrink:0;padding:9px 20px 10px;border-top:1px solid #414b5c;background:#18233a;display:flex;justify-content:space-between;gap:10px;color:#b9b6b0;font-size:11px;line-height:1.4;flex-wrap:wrap}
+@media(max-width:650px){header{gap:10px;padding:10px 12px}.brand{gap:9px}.wordmark{font-size:21px}.seal{width:32px;height:32px}.actions{width:100%;gap:5px}.actions button,.actions .link{font-size:12px;padding:7px 9px;min-height:36px}.actions .zoom{font-size:18px;min-width:33px}.readout{font-size:11px;min-width:36px}footer{padding:7px 12px;font-size:10px}}
+@media print{body{display:block;height:auto;overflow:visible}header{position:static}.actions,footer{display:none}.workspace{overflow:visible;height:auto;cursor:auto}.canvas{transform:none!important;position:relative}.stage{width:auto!important;height:auto!important}.node,.edges{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body>
+<header><a class="brand" href="../"><span class="seal" aria-hidden="true"></span><span><span class="wordmark">mecmûa</span><span class="sub">2027 astrology mind map</span></span></a><div class="actions" aria-label="Map controls">
+<a class="link" href="../">Year wheel</a><button id="expand" type="button">Expand all</button><button id="collapse" type="button">Collapse all</button><button id="fit" type="button">Fit map</button><button id="fitWidth" type="button">Fit width</button><button class="zoom" id="minus" aria-label="Zoom out" type="button">−</button><output id="readout" class="readout" aria-live="polite">100%</output><button class="zoom" id="plus" aria-label="Zoom in" type="button">+</button></div></header>
+<main class="workspace" id="workspace" aria-label="Interactive mind map"><div class="stage" id="stage"><div class="canvas" id="canvas"></div></div></main>
+<footer><span>Click any branch to fold or unfold it. Drag the background to move around.</span><span>Original mind-map wording · symbolic astrology, not verified forecasts.</span></footer>
+<script>
+'use strict';
+const source=["2027 Astrology Master Plan & Horoscopes",[["2027 Master Plan & Calendar",[["Q1: Foundations & Capital",["January: New Moon asset sales and Mars 9th house retrograde","February: Solar Eclipse savings strategy and Mercury retrograde","March: Mars 8th house bonuses and property renovation"]],["Q2: Green Lights & Windfalls",["April: Mars direct and Guru Mangala Yoga windfalls","May: Regulus long-distance travel and Full Moon gains","June: Mars shadow phase cleared for international travel"]],["Q3: Overseas Voyages & Resets",["July: Jupiter 9th house entry and fortune season","August: Solar/Lunar eclipses and career transformation","September: Jupiter blessings for business ventures"]],["Q4: Financial Peaks",["October: Client network and wealth expansion","November: Peak Financial Zenith of 18-year turnaround","December: Financial confidence and holiday travel"]]]],["Capricorn 2027 Horoscope",[["Core Themes & Context",["Abundance: Most successful year in over 18 years","Past Struggles: Chaos and power struggles from 2008 to early 2026","Saturn in Aries: 4th house foundation building"]],["Month-by-Month Focus (January)",["Capricorn New Moon: Personal renewal and fresh start","Sun-Mercury Kazimi: Identity and personal direction","Mars Retrograde: 9th house beliefs and travel review","Chiron Direct: Healing family lineage and home life wounds"]],["Transit & Eclipse Progression",["February: Aquarius Solar Eclipse on Regulus and 2nd house wealth","March: Mars 8th house shared money and property deals","April: Guru Mangala Yoga and financial resolutions","July: Capricorn First House lunar eclipse and Jupiter 9th house entry","August: Leo 8th house total solar eclipse and career shift"]]]],["Aquarius 2027 Horoscope",[["Primary Focus Areas",["1st House: Sense of self, identity, and physical body","7th House: Relationships and partnerships","8th House: Shared resources and other people's money"]],["Key Transits & Eclipses",["Mars Retrograde: Virgo 8th house financial friction","Jupiter in Leo: 7th house partnership growth","Aquarius Eclipses: Major personal identity and appearance shifts","Saturn-Neptune Separation: Dissipating Aries 3rd house reality distortion"]]]],["Capricorn-Aquarius Cusp of Mystery",[["Identity & Traits",["Birth Window: January 16th to January 22nd","Dual Fusion: Capricorn pragmatism and Aquarius innovation","Ruling Planets: Saturn and Uranus"]],["Life Domains",["Relationships: Balancing personal independence and commitment","Careers: Innovating within established structures","Personal Growth: Honoring tradition while embracing progress"]]]]]];
+const collapsed=new Set();
+const nodesById=new Map();
+function createNode(raw,depth=0,id='root'){const n={id,depth,label:typeof raw==='string'?raw:raw[0],children:[]};nodesById.set(id,n);if(Array.isArray(raw))n.children=raw[1].map((child,i)=>createNode(child,depth+1,id+'-'+i));return n}
+const root=createNode(source), W=1550, xs=[22,372,716,1045], ws=[304,300,288,480], hs=[80,68,64,58];
+const palette=['#ad9ac5','#95b5ba','#98b6a5','#bca478'];
+const workspace=document.getElementById('workspace'),stage=document.getElementById('stage'),canvas=document.getElementById('canvas'),readout=document.getElementById('readout');
+let nodes=[],edges=[],H=0,zoom=1,mode='width';
+function layout(){
+ nodes=[];edges=[];let y=25;
+ function visit(n, parent, band=0){
+   const d=n.depth;const show=n.children.length>0&&!collapsed.has(n.id); let center;
+   if(show){
+     const childCenters=n.children.map((child,i)=>{
+        if(i)y+=d===0?62:d===1?32:8;
+        return visit(child,n,d===0?i:band);
+     });
+     center=(childCenters[0]+childCenters[childCenters.length-1])/2;
+   }else{center=y+hs[d]/2;y+=hs[d];}
+   n.x=xs[d];n.y=center-hs[d]/2;n.center=center;n.w=ws[d];n.h=hs[d];n.band=band;nodes.push(n);
+   if(show)n.children.forEach(child=>edges.push({parent:n,child,band:child.band}));return center;
+ }
+ visit(root,null);H=Math.max(150,y+25);
+ return {nodes,edges,H};
+}
+function render(restoreId){
+ layout();
+ canvas.replaceChildren();canvas.style.width=W+'px';canvas.style.height=H+'px';
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','edges');svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('aria-hidden','true');
+ for(const {parent,child,band} of edges){const p=document.createElementNS(svg.namespaceURI,'path');const x1=parent.x+parent.w,x2=child.x,mid=(x1+x2)/2;p.setAttribute('d','M '+x1+' '+parent.center+' C '+mid+' '+parent.center+', '+mid+' '+child.center+', '+x2+' '+child.center);p.setAttribute('stroke',palette[band%4]);p.setAttribute('class','edge');svg.append(p)}
+ canvas.append(svg);
+ for(const n of nodes){const el=document.createElement(n.children.length?'button':'div');el.className='node d'+n.depth+(n.children.length?' expandable':'');el.style.cssText='left:'+n.x+'px;top:'+n.y+'px;width:'+n.w+'px;height:'+n.h+'px';el.dataset.id=n.id;el.textContent=n.label;
+ if(n.children.length){el.type='button';el.setAttribute('aria-expanded',String(!collapsed.has(n.id)));el.addEventListener('click',()=>{
+ const oldY=n.center*zoom-workspace.scrollTop,oldX=n.x*zoom-workspace.scrollLeft;
+ collapsed.has(n.id)?collapsed.delete(n.id):collapsed.add(n.id);
+ render(n.id);workspace.scrollTop=Math.max(0,n.center*zoom-oldY);workspace.scrollLeft=Math.max(0,n.x*zoom-oldX);
+ });}
+ canvas.append(el);
+ }
+ setScale(zoom,false); if(restoreId){const el=canvas.querySelector('[data-id="'+restoreId+'"]');if(el)el.focus({preventScroll:true})}
+}
+function setScale(next,keepCenter=true){const old=zoom;const cx=(workspace.scrollLeft+workspace.clientWidth/2)/old,cy=(workspace.scrollTop+workspace.clientHeight/2)/old;zoom=Math.max(.12,Math.min(2.5,next));stage.style.width=Math.ceil(W*zoom)+'px';stage.style.height=Math.ceil(H*zoom)+'px';canvas.style.transform='scale('+zoom+')';canvas.style.left=Math.max(0,(workspace.clientWidth-W*zoom)/2)+'px';readout.textContent=Math.round(zoom*100)+'%';if(keepCenter){workspace.scrollLeft=Math.max(0,cx*zoom-workspace.clientWidth/2);workspace.scrollTop=Math.max(0,cy*zoom-workspace.clientHeight/2)}}
+function fitWidth(){mode='width';setScale(Math.max(.72,(workspace.clientWidth-14)/W),false);workspace.scrollLeft=0;workspace.scrollTop=0}
+function fitMap(){mode='fit';setScale(Math.min((workspace.clientWidth-14)/W,(workspace.clientHeight-14)/H),false);workspace.scrollLeft=0;workspace.scrollTop=0}
+function setAll(fold){collapsed.clear();if(fold)for(const n of nodesById.values())if(n.depth>0&&n.children.length)collapsed.add(n.id);render();if(fold){workspace.scrollTop=0;workspace.scrollLeft=0}else if(mode==='fit')fitMap()}
+document.getElementById('expand').onclick=()=>setAll(false);
+document.getElementById('collapse').onclick=()=>setAll(true);
+document.getElementById('fit').onclick=fitMap;document.getElementById('fitWidth').onclick=fitWidth;
+document.getElementById('minus').onclick=()=>{mode='manual';setScale(zoom/1.19)};document.getElementById('plus').onclick=()=>{mode='manual';setScale(zoom*1.19)};
+workspace.addEventListener('wheel',event=>{if(event.ctrlKey||event.metaKey){event.preventDefault();mode='manual';setScale(zoom*Math.exp(-event.deltaY*.006))}},{passive:false});
+let drag=null;
+workspace.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('.node'))return;drag={x:e.clientX,y:e.clientY,left:workspace.scrollLeft,top:workspace.scrollTop,id:e.pointerId};workspace.setPointerCapture(e.pointerId);workspace.classList.add('dragging')});
+workspace.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;workspace.scrollLeft=drag.left+drag.x-e.clientX;workspace.scrollTop=drag.top+drag.y-e.clientY});
+function endDrag(){drag=null;workspace.classList.remove('dragging')}workspace.addEventListener('pointerup',endDrag);workspace.addEventListener('pointercancel',endDrag);workspace.addEventListener('lostpointercapture',endDrag);
+window.addEventListener('resize',()=>{if(mode==='width')fitWidth();else if(mode==='fit')fitMap()});
+render();fitWidth();
+</script></body></html>

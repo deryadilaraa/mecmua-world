@@ -50,7 +50,7 @@
 .astro-next-step{font-size:12px!important;margin-bottom:13px!important}
 .astro-card .astro-lens-note{margin:0 0 8px;font-size:11px;color:var(--muted)}
 .astro-card-actions{display:grid;gap:7px}
-.astro-card-actions button{font-size:12px;min-height:38px}
+.astro-card-actions button,.astro-card-actions a{font-size:12px;min-height:38px}.astro-card-actions a{display:grid;place-items:center;text-align:center;border:1px solid var(--line);border-radius:7px;text-decoration:none;color:var(--ink);padding:9px 12px}.astro-card-actions a:hover{background:var(--hover)}
 .astro-controls{display:flex;gap:5px}
 .astro-controls button{font:19px Georgia,serif;display:grid;place-items:center;width:31px;height:31px;padding:0;border-radius:50%;background:var(--surface)}
 .astro-controls button:disabled{opacity:.35;cursor:default}
@@ -100,7 +100,7 @@
   <p id="astroFocus"></p><p id="astroSignal" class="astro-signal"></p><p id="astroLensNote" class="astro-lens-note" hidden></p>
   <blockquote id="astroPrompt" class="astro-prompt"></blockquote>
   <p id="astroAction" class="astro-next-step"></p>
-  <div class="astro-card-actions"><button id="astroUsePrompt" class="primary">Add reflection to intentions</button><button id="astroExplore">Explore 2027 ↗</button></div>
+  <div class="astro-card-actions"><button id="astroUsePrompt" class="primary">Add reflection to intentions</button><button id="astroExplore">Explore 2027 ↗</button><a href="mind-map/">Original mind map ↗</a></div>
   <p class="astro-disclaimer">Symbolic guidance, not a forecast. Transits follow the supplied mind map and are not independently verified.</p>
 </section>
 <div class="tabs" aria-label="Planning period"><button data-tab="day" class="on">Day</button><button data-tab="month">Month</button><button data-tab="year">Year</button></div><div class="editor" id="editor"></div><section class="upcoming"><h3 id="listTitle">January entries</h3><div id="entryList" class="entry-list"></div></section></aside></div>
